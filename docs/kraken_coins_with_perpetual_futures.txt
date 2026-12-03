@@ -1,0 +1,2915 @@
+Contract	Mark Price	24h %	24h high / low	24H Volume	Funding Rate	Sparkline	Action
+BTC icon
+USD icon
+
+BTC
+
+Perp
+
+10x
+
+Bitcoin
+	$55,833.07	
+
+6.88%
+	
+$55,948.62$60,163.31
+	$573.7M	1.10%/hr	
+Bitcoin Sparkline
+	Trade
+ETH icon
+USD icon
+
+ETH
+
+Perp
+
+10x
+
+Ethereum
+	$1,567.03	
+
+6.55%
+	
+$1,570.30$1,684.10
+	$234.0M	0.037%/hr	
+Ethereum Sparkline
+	Trade
+SOL icon
+USD icon
+
+SOL
+
+Perp
+
+10x
+
+Solana
+	$66.73	
+
+8.31%
+	
+$66.45$72.83
+	$60.3M	>0.00%/hr	
+Solana Sparkline
+	Trade
+ZEC icon
+USD icon
+
+ZEC
+
+Perp
+
+10x
+
+Zcash
+	$719.18	
+
+10.66%
+	
+$708.90$809.29
+	$43.2M	0.030%/hr	
+Zcash Sparkline
+	Trade
+HYPE icon
+USD icon
+
+HYPE
+
+Perp
+
+10x
+
+Hyperliquid
+	$61.26	
+
+8.24%
+	
+$60.62$67.44
+	$23.0M	>0.00%/hr	
+Hyperliquid Sparkline
+	Trade
+NEAR icon
+USD icon
+
+NEAR
+
+Perp
+
+10x
+
+NEAR Protocol
+	$3.13	
+
+1.19%
+	
+$3.00$3.40
+	$13.6M	<0.00%/hr	
+NEAR Protocol Sparkline
+	Trade
+XRP icon
+USD icon
+
+XRP
+
+Perp
+
+10x
+
+XRP
+	$0.90	
+
+5.05%
+	
+$0.89$0.95
+	$6.9M	>0.00%/hr	
+XRP Sparkline
+	Trade
+XMR icon
+USD icon
+
+XMR
+
+Perp
+
+10x
+
+Monero
+	$355.48	
+
+8.04%
+	
+$354.99$399.89
+	$6.7M	0.085%/hr	
+Monero Sparkline
+	Trade
+ADA icon
+USD icon
+
+ADA
+
+Perp
+
+10x
+
+Cardano
+	$0.14	
+
+5.46%
+	
+$0.14$0.15
+	$5.7M	>0.00%/hr	
+Cardano Sparkline
+	Trade
+TAO icon
+USD icon
+
+TAO
+
+Perp
+
+10x
+
+Bittensor
+	$172.74	
+
+5.50%
+	
+$171.24$186.01
+	$5.2M	0.012%/hr	
+Bittensor Sparkline
+	Trade
+DOGE icon
+USD icon
+
+DOGE
+
+Perp
+
+10x
+
+Dogecoin
+	$0.056	
+
+6.17%
+	
+$0.056$0.060
+	$5.1M	>0.00%/hr	
+Dogecoin Sparkline
+	Trade
+XAU icon
+USD icon
+
+XAU
+
+Perp
+
+10x
+
+XAU
+	$3,656.14	
+
+0.77%
+	
+	$4.3M	-0.086%/hr	
+	Trade
+XLM icon
+USD icon
+
+XLM
+
+Perp
+
+10x
+
+Stellar
+	$0.12	
+
+5.87%
+	
+$0.12$0.12
+	$3.4M	<0.00%/hr	
+Stellar Sparkline
+	Trade
+SUI icon
+USD icon
+
+SUI
+
+Perp
+
+10x
+
+Sui
+	$0.63	
+
+5.58%
+	
+$0.63$0.68
+	$3.2M	>0.00%/hr	
+Sui Sparkline
+	Trade
+ENA icon
+USD icon
+
+ENA
+
+Perp
+
+10x
+
+Ethena
+	$0.100	
+
+6.97%
+	
+$0.098$0.11
+	$3.0M	>0.00%/hr	
+Ethena Sparkline
+	Trade
+RIVER icon
+USD icon
+
+RIVER
+
+Perp
+
+10x
+
+River
+	$1.03	
+
+40.84%
+	
+$0.68$1.26
+	$2.9M	<0.00%/hr	
+River Sparkline
+	Trade
+XAG icon
+USD icon
+
+XAG
+
+Perp
+
+10x
+
+XAG
+	$45.38	
+
+3.52%
+	
+	$2.6M	<0.00%/hr	
+	Trade
+PUMP icon
+USD icon
+
+PUMP
+
+Perp
+
+10x
+
+PUMP
+	$0.0027	
+
+8.76%
+	
+$0.0026$0.0030
+	$2.4M	>0.00%/hr	
+PUMP Sparkline
+	Trade
+UNI icon
+USD icon
+
+UNI
+
+Perp
+
+10x
+
+Uniswap
+	$4.50	
+
+6.92%
+	
+$4.47$4.94
+	$2.4M	>0.00%/hr	
+Uniswap Sparkline
+	Trade
+LINK icon
+USD icon
+
+LINK
+
+Perp
+
+10x
+
+Chainlink
+	$8.54	
+
+4.71%
+	
+$8.56$9.01
+	$2.2M	>0.00%/hr	
+Chainlink Sparkline
+	Trade
+FIL icon
+USD icon
+
+FIL
+
+Perp
+
+10x
+
+Filecoin
+	$0.50	
+
+4.93%
+	
+$0.49$0.54
+	$2.1M	>0.00%/hr	
+Filecoin Sparkline
+	Trade
+PEPE icon
+USD icon
+
+PEPE
+
+Perp
+
+10x
+
+Pepe
+	$0.0000033	
+
+4.47%
+	
+$0.0000032$0.0000035
+	$2.1M	<0.00%/hr	
+Pepe Sparkline
+	Trade
+CRV icon
+USD icon
+
+CRV
+
+Perp
+
+10x
+
+Curve DAO
+	$0.17	
+
+4.20%
+	
+$0.16$0.18
+	$2.0M	>0.00%/hr	
+Curve DAO Sparkline
+	Trade
+ALGO icon
+USD icon
+
+ALGO
+
+Perp
+
+10x
+
+Algorand
+	$0.094	
+
+16.61%
+	
+$0.078$0.098
+	$1.9M	<0.00%/hr	
+Algorand Sparkline
+	Trade
+INJ icon
+USD icon
+
+INJ
+
+Perp
+
+10x
+
+Injective
+	$6.00	
+
+0.080%
+	
+$5.74$6.22
+	$1.8M	>0.00%/hr	
+Injective Sparkline
+	Trade
+TRUMP icon
+USD icon
+
+TRUMP
+
+Perp
+
+10x
+
+Official Trump
+	$0.78	
+
+2.74%
+	
+$0.77$0.81
+	$1.6M	<0.00%/hr	
+Official Trump Sparkline
+	Trade
+FET icon
+USD icon
+
+FET
+
+Perp
+
+10x
+
+Fetch.ai
+	$0.12	
+
+3.84%
+	
+$0.12$0.12
+	$1.6M	>0.00%/hr	
+Fetch.ai Sparkline
+	Trade
+DOT icon
+USD icon
+
+DOT
+
+Perp
+
+10x
+
+Polkadot
+	$0.65	
+
+3.18%
+	
+$0.63$0.67
+	$1.6M	>0.00%/hr	
+Polkadot Sparkline
+	Trade
+XAUT icon
+USD icon
+
+XAUT
+
+Perp
+
+10x
+
+Tether Gold
+	$3,642.54	
+
+0.62%
+	
+$3,615.26$3,670.68
+	$1.5M	0.16%/hr	
+Tether Gold Sparkline
+	Trade
+STRK icon
+USD icon
+
+STRK
+
+Perp
+
+10x
+
+Starknet Token
+	$0.030	
+
+11.42%
+	
+$0.025$0.031
+	$1.4M	<0.00%/hr	
+Starknet Token Sparkline
+	Trade
+SOXL icon
+USD icon
+
+SOXL
+
+Perp
+
+10x
+
+SOXL
+	$42.89	
+
+4.12%
+	
+	$1.3M	<0.00%/hr	
+	Trade
+LTC icon
+USD icon
+
+LTC
+
+Perp
+
+10x
+
+Litecoin
+	$40.47	
+
+4.89%
+	
+$40.04$42.80
+	$1.3M	>0.00%/hr	
+Litecoin Sparkline
+	Trade
+QNT icon
+USD icon
+
+QNT
+
+Perp
+
+10x
+
+Quant
+	$137.05	
+
+8.97%
+	
+$135.73$151.28
+	$1.2M	>0.00%/hr	
+Quant Sparkline
+	Trade
+SNDK icon
+USD icon
+
+SNDK
+
+Perp
+
+10x
+
+SNDK
+	$91.75	
+
+2.33%
+	
+	$1.2M	<0.00%/hr	
+	Trade
+ONDO icon
+USD icon
+
+ONDO
+
+Perp
+
+10x
+
+Ondo
+	$0.27	
+
+5.50%
+	
+$0.26$0.28
+	$1.2M	>0.00%/hr	
+Ondo Sparkline
+	Trade
+WLD icon
+USD icon
+
+WLD
+
+Perp
+
+10x
+
+Worldcoin
+	$0.23	
+
+3.67%
+	
+$0.23$0.25
+	$1.1M	<0.00%/hr	
+Worldcoin Sparkline
+	Trade
+SAMSUNG icon
+USD icon
+
+SAMSUNG
+
+Perp
+
+10x
+
+SAMSUNG
+	$151.09	
+
+3.09%
+	
+	$1.1M	-0.16%/hr	
+	Trade
+HBAR icon
+USD icon
+
+HBAR
+
+Perp
+
+10x
+
+Hedera
+	$0.050	
+
+2.02%
+	
+$0.049$0.051
+	$1.0M	<0.00%/hr	
+Hedera Sparkline
+	Trade
+DASH icon
+USD icon
+
+DASH
+
+Perp
+
+10x
+
+Dash
+	$33.05	
+
+8.11%
+	
+$33.03$36.06
+	$1.0M	0.0061%/hr	
+Dash Sparkline
+	Trade
+AAVE icon
+USD icon
+
+AAVE
+
+Perp
+
+10x
+
+Aave
+	$91.39	
+
+5.86%
+	
+$90.57$97.86
+	$995.7K	>0.00%/hr	
+Aave Sparkline
+	Trade
+WTIOIL icon
+USD icon
+
+WTIOIL
+
+Perp
+
+10x
+
+WTIOIL
+	$86.22	
+
+0.87%
+	
+	$965.5K	>0.00%/hr	
+	Trade
+RAY icon
+USD icon
+
+RAY
+
+Perp
+
+10x
+
+Raydium
+	$1.25	
+
+7.89%
+	
+$1.24$1.38
+	$952.4K	<0.00%/hr	
+Raydium Sparkline
+	Trade
+APE icon
+USD icon
+
+APE
+
+Perp
+
+10x
+
+ApeCoin
+	$0.052	
+
+26.54%
+	
+$0.051$0.072
+	$866.6K	<0.00%/hr	
+ApeCoin Sparkline
+	Trade
+WLFI icon
+USD icon
+
+WLFI
+
+Perp
+
+10x
+
+World Liberty Financial
+	$0.012	
+
+11.07%
+	
+$0.012$0.014
+	$864.8K	<0.00%/hr	
+World Liberty Financial Sparkline
+	Trade
+PENGU icon
+USD icon
+
+PENGU
+
+Perp
+
+10x
+
+Pudgy Penguins
+	$0.0042	
+
+4.94%
+	
+$0.0042$0.0045
+	$860.9K	>0.00%/hr	
+Pudgy Penguins Sparkline
+	Trade
+PONS icon
+USD icon
+
+PONS
+
+Perp
+
+10x
+
+Pons
+	$0.10	
+
+15.78%
+	
+$0.10$0.13
+	$840.2K	>0.00%/hr	
+Pons Sparkline
+	Trade
+ICP icon
+USD icon
+
+ICP
+
+Perp
+
+10x
+
+Internet Computer
+	$1.91	
+
+2.35%
+	
+$1.89$2.00
+	$818.1K	<0.00%/hr	
+Internet Computer Sparkline
+	Trade
+WIF icon
+USD icon
+
+WIF
+
+Perp
+
+10x
+
+dogwifhat
+	$0.13	
+
+1.68%
+	
+$0.13$0.14
+	$812.3K	>0.00%/hr	
+dogwifhat Sparkline
+	Trade
+SKHY icon
+USD icon
+
+SKHY
+
+Perp
+
+10x
+
+SKHY
+	$135.27	
+
+2.98%
+	
+	$799.5K	>0.00%/hr	
+	Trade
+ARB icon
+USD icon
+
+ARB
+
+Perp
+
+10x
+
+Arbitrum
+	$0.12	
+
+1.26%
+	
+$0.11$0.12
+	$794.0K	>0.00%/hr	
+Arbitrum Sparkline
+	Trade
+BCH icon
+USD icon
+
+BCH
+
+Perp
+
+10x
+
+Bitcoin Cash
+	$202.15	
+
+5.33%
+	
+$201.04$216.88
+	$746.4K	>0.00%/hr	
+Bitcoin Cash Sparkline
+	Trade
+NBIS icon
+USD icon
+
+NBIS
+
+Perp
+
+10x
+
+NBIS
+	$103.83	
+
+5.51%
+	
+	$719.1K	-0.010%/hr	
+	Trade
+MON icon
+USD icon
+
+MON
+
+Perp
+
+10x
+
+Monad
+	$0.0088	
+
+6.90%
+	
+$0.0085$0.0099
+	$713.2K	<0.00%/hr	
+Monad Sparkline
+	Trade
+NIGHT icon
+USD icon
+
+NIGHT
+
+Perp
+
+10x
+
+Midnight
+	$0.045	
+
+8.48%
+	
+$0.045$0.050
+	$712.1K	>0.00%/hr	
+Midnight Sparkline
+	Trade
+SOXS icon
+USD icon
+
+SOXS
+
+Perp
+
+10x
+
+SOXS
+	$43.85	
+
+2.32%
+	
+	$692.7K	>0.00%/hr	
+	Trade
+ZRO icon
+USD icon
+
+ZRO
+
+Perp
+
+10x
+
+LayerZero
+	$0.95	
+
+12.08%
+	
+$0.93$1.08
+	$664.1K	>0.00%/hr	
+LayerZero Sparkline
+	Trade
+SEI icon
+USD icon
+
+SEI
+
+Perp
+
+10x
+
+Sei
+	$0.034	
+
+5.79%
+	
+$0.034$0.037
+	$618.2K	>0.00%/hr	
+Sei Sparkline
+	Trade
+POL icon
+USD icon
+
+POL
+
+Perp
+
+10x
+
+Polygon Ecosystem Token
+	$0.072	
+
+3.18%
+	
+$0.072$0.075
+	$588.0K	>0.00%/hr	
+Polygon Ecosystem Token Sparkline
+	Trade
+MU icon
+USD icon
+
+MU
+
+Perp
+
+10x
+
+MU
+	$732.71	
+
+2.71%
+	
+	$578.2K	-0.026%/hr	
+	Trade
+TIA icon
+USD icon
+
+TIA
+
+Perp
+
+10x
+
+Celestia
+	$0.32	
+
+3.34%
+	
+$0.31$0.34
+	$567.8K	>0.00%/hr	
+Celestia Sparkline
+	Trade
+US100 icon
+USD icon
+
+US100
+
+Perp
+
+10x
+
+US100
+	$27,309.53	
+
+0.030%
+	
+	$551.8K	-2.67%/hr	
+	Trade
+BNB icon
+USD icon
+
+BNB
+
+Perp
+
+10x
+
+BNB
+	$532.90	
+
+6.02%
+	
+$534.73$567.15
+	$512.4K	0.0099%/hr	
+BNB Sparkline
+	Trade
+RENDER icon
+USD icon
+
+RENDER
+
+Perp
+
+10x
+
+Render
+	$1.24	
+
+3.80%
+	
+$1.23$1.30
+	$450.6K	>0.00%/hr	
+Render Sparkline
+	Trade
+W icon
+USD icon
+
+W
+
+Perp
+
+10x
+
+Wormhole
+	$0.0088	
+
+2.55%
+	
+$0.0086$0.0091
+	$429.6K	>0.00%/hr	
+Wormhole Sparkline
+	Trade
+MUBARAK icon
+USD icon
+
+MUBARAK
+
+Perp
+
+10x
+
+Mubarak
+	$0.022	
+
+5.47%
+	
+$0.022$0.024
+	$429.1K	>0.00%/hr	
+Mubarak Sparkline
+	Trade
+ETHFI icon
+USD icon
+
+ETHFI
+
+Perp
+
+10x
+
+Etherfi
+	$0.45	
+
+3.77%
+	
+$0.45$0.48
+	$416.6K	>0.00%/hr	
+Etherfi Sparkline
+	Trade
+LDO icon
+USD icon
+
+LDO
+
+Perp
+
+10x
+
+Lido DAO Token
+	$0.23	
+
+5.21%
+	
+$0.22$0.24
+	$401.5K	<0.00%/hr	
+Lido DAO Token Sparkline
+	Trade
+APT icon
+USD icon
+
+APT
+
+Perp
+
+10x
+
+Aptos
+	$0.37	
+
+2.52%
+	
+$0.36$0.39
+	$399.6K	>0.00%/hr	
+Aptos Sparkline
+	Trade
+VIRTUAL icon
+USD icon
+
+VIRTUAL
+
+Perp
+
+10x
+
+Virtuals Protocol
+	$0.34	
+
+4.11%
+	
+$0.34$0.36
+	$350.2K	>0.00%/hr	
+Virtuals Protocol Sparkline
+	Trade
+PAXG icon
+USD icon
+
+PAXG
+
+Perp
+
+10x
+
+PAX Gold
+	$3,642.01	
+
+0.60%
+	
+$3,612.91$3,672.18
+	$348.6K	0.28%/hr	
+PAX Gold Sparkline
+	Trade
+RUNE icon
+USD icon
+
+RUNE
+
+Perp
+
+10x
+
+THORChain
+	$0.55	
+
+5.41%
+	
+$0.55$0.58
+	$262.7K	>0.00%/hr	
+THORChain Sparkline
+	Trade
+OP icon
+USD icon
+
+OP
+
+Perp
+
+10x
+
+Optimism
+	$0.072	
+
+0.78%
+	
+$0.070$0.074
+	$260.4K	>0.00%/hr	
+Optimism Sparkline
+	Trade
+NATGAS icon
+USD icon
+
+NATGAS
+
+Perp
+
+10x
+
+NATGAS
+	$3.50	
+
+1.02%
+	
+	$247.4K	<0.00%/hr	
+	Trade
+FARTCOIN icon
+USD icon
+
+FARTCOIN
+
+Perp
+
+10x
+
+Fartcoin
+	$0.082	
+
+3.06%
+	
+$0.080$0.086
+	$232.3K	>0.00%/hr	
+Fartcoin Sparkline
+	Trade
+ETC icon
+USD icon
+
+ETC
+
+Perp
+
+10x
+
+Ethereum Classic
+	$5.36	
+
+5.50%
+	
+$5.34$5.67
+	$228.3K	>0.00%/hr	
+Ethereum Classic Sparkline
+	Trade
+INTC icon
+USD icon
+
+INTC
+
+Perp
+
+10x
+
+INTC
+	$60.83	
+
+1.11%
+	
+	$224.7K	<0.00%/hr	
+	Trade
+ATOM icon
+USD icon
+
+ATOM
+
+Perp
+
+10x
+
+Cosmos
+	$1.12	
+
+5.65%
+	
+$1.12$1.19
+	$221.1K	>0.00%/hr	
+Cosmos Sparkline
+	Trade
+PORTAL icon
+USD icon
+
+PORTAL
+
+Perp
+
+10x
+
+Portal
+	$0.012	
+
+2.43%
+	
+$0.012$0.013
+	$211.4K	>0.00%/hr	
+Portal Sparkline
+	Trade
+EIGEN icon
+USD icon
+
+EIGEN
+
+Perp
+
+10x
+
+EigenLayer
+	$0.097	
+
+9.52%
+	
+$0.096$0.11
+	$187.7K	>0.00%/hr	
+EigenLayer Sparkline
+	Trade
+AMD icon
+USD icon
+
+AMD
+
+Perp
+
+10x
+
+AMD
+	$461.12	
+
+3.97%
+	
+	$175.8K	-0.020%/hr	
+	Trade
+MRVL icon
+USD icon
+
+MRVL
+
+Perp
+
+10x
+
+MRVL
+	$155.78	
+
+10.13%
+	
+	$160.9K	0.0084%/hr	
+	Trade
+GRASS icon
+USD icon
+
+GRASS
+
+Perp
+
+10x
+
+Grass
+	$0.32	
+
+13.74%
+	
+$0.32$0.37
+	$156.1K	<0.00%/hr	
+Grass Sparkline
+	Trade
+ASTER icon
+USD icon
+
+ASTER
+
+Perp
+
+10x
+
+Aster
+	$0.41	
+
+14.84%
+	
+$0.40$0.48
+	$129.0K	>0.00%/hr	
+Aster Sparkline
+	Trade
+XPL icon
+USD icon
+
+XPL
+
+Perp
+
+10x
+
+Plasma
+	$0.045	
+
+2.87%
+	
+$0.045$0.047
+	$119.9K	<0.00%/hr	
+Plasma Sparkline
+	Trade
+BOME icon
+USD icon
+
+BOME
+
+Perp
+
+10x
+
+Book Of Meme
+	$0.00050	
+
+0.86%
+	
+$0.00049$0.00053
+	$117.6K	>0.00%/hr	
+Book Of Meme Sparkline
+	Trade
+BONK icon
+USD icon
+
+BONK
+
+Perp
+
+10x
+
+Bonk
+	$0.0000021	
+
+4.88%
+	
+$0.0000021$0.0000022
+	$112.4K	<0.00%/hr	
+Bonk Sparkline
+	Trade
+BRENTOIL icon
+USD icon
+
+BRENTOIL
+
+Perp
+
+10x
+
+BRENTOIL
+	$94.33	
+
+1.47%
+	
+	$111.3K	>0.00%/hr	
+	Trade
+KAS icon
+USD icon
+
+KAS
+
+Perp
+
+10x
+
+Kaspa
+	$0.025	
+
+4.69%
+	
+$0.025$0.026
+	$109.5K	<0.00%/hr	
+Kaspa Sparkline
+	Trade
+SHIB icon
+USD icon
+
+SHIB
+
+Perp
+
+10x
+
+Shiba Inu
+	$0.0000035	
+
+3.18%
+	
+$0.0000035$0.0000037
+	$99.4K	<0.00%/hr	
+Shiba Inu Sparkline
+	Trade
+PYTH icon
+USD icon
+
+PYTH
+
+Perp
+
+10x
+
+Pyth Network
+	$0.047	
+
+7.52%
+	
+$0.046$0.051
+	$98.3K	>0.00%/hr	
+Pyth Network Sparkline
+	Trade
+EWY icon
+USD icon
+
+EWY
+
+Perp
+
+10x
+
+EWY
+	$152.24	
+
+3.80%
+	
+	$91.8K	>0.00%/hr	
+	Trade
+JUP icon
+USD icon
+
+JUP
+
+Perp
+
+10x
+
+Jupiter
+	$0.22	
+
+9.07%
+	
+$0.22$0.24
+	$90.9K	<0.00%/hr	
+Jupiter Sparkline
+	Trade
+SPK icon
+USD icon
+
+SPK
+
+Perp
+
+10x
+
+Spark
+	$0.013	
+
+0.76%
+	
+$0.013$0.014
+	$88.5K	>0.00%/hr	
+Spark Sparkline
+	Trade
+JTO icon
+USD icon
+
+JTO
+
+Perp
+
+10x
+
+Jito
+	$0.22	
+
+6.35%
+	
+$0.22$0.24
+	$75.9K	>0.00%/hr	
+Jito Sparkline
+	Trade
+PLTR icon
+USD icon
+
+PLTR
+
+Perp
+
+10x
+
+PLTR
+	$183.52	
+
+3.29%
+	
+	$74.5K	0.032%/hr	
+	Trade
+GALA icon
+USD icon
+
+GALA
+
+Perp
+
+10x
+
+GALA
+	$0.0013	
+
+3.09%
+	
+$0.0013$0.0014
+	$58.5K	<0.00%/hr	
+GALA Sparkline
+	Trade
+SOON icon
+USD icon
+
+SOON
+
+Perp
+
+10x
+
+Soon
+	$0.25	
+
+4.04%
+	
+$0.25$0.27
+	$54.9K	>0.00%/hr	
+Soon Sparkline
+	Trade
+CHILLGUY icon
+USD icon
+
+CHILLGUY
+
+Perp
+
+10x
+
+Just a chill guy
+	$0.0074	
+
+2.21%
+	
+$0.0074$0.0081
+	$52.9K	>0.00%/hr	
+Just a chill guy Sparkline
+	Trade
+COOKIE icon
+USD icon
+
+COOKIE
+
+Perp
+
+10x
+
+Cookie DAO
+	$0.0073	
+
+6.32%
+	
+$0.0073$0.0079
+	$52.7K	>0.00%/hr	
+Cookie DAO Sparkline
+	Trade
+SAND icon
+USD icon
+
+SAND
+
+Perp
+
+10x
+
+The Sandbox
+	$0.033	
+
+3.10%
+	
+$0.032$0.034
+	$52.5K	>0.00%/hr	
+The Sandbox Sparkline
+	Trade
+
+Contract	Mark Price	24h %	24h high / low	24H Volume	Funding Rate	Sparkline	Action
+XTZ icon
+USD icon
+
+XTZ
+
+Perp
+
+10x
+
+Tezos
+	$0.22	
+
+1.23%
+	
+$0.22$0.23
+	$49.6K	>0.00%/hr	
+Tezos Sparkline
+	Trade
+QTUM icon
+USD icon
+
+QTUM
+
+Perp
+
+10x
+
+Qtum
+	$0.64	
+
+4.11%
+	
+$0.63$0.69
+	$41.0K	<0.00%/hr	
+Qtum Sparkline
+	Trade
+SUSHI icon
+USD icon
+
+SUSHI
+
+Perp
+
+10x
+
+Sushi
+	$0.15	
+
+3.40%
+	
+$0.14$0.16
+	$40.5K	>0.00%/hr	
+Sushi Sparkline
+	Trade
+SAGA icon
+USD icon
+
+SAGA
+
+Perp
+
+10x
+
+Saga
+	$0.013	
+
+3.95%
+	
+$0.013$0.014
+	$38.7K	>0.00%/hr	
+Saga Sparkline
+	Trade
+XCU icon
+USD icon
+
+XCU
+
+Perp
+
+10x
+
+XCU
+	$5.64	
+
+0.25%
+	
+	$29.7K	>0.00%/hr	
+	Trade
+ZEN icon
+USD icon
+
+ZEN
+
+Perp
+
+10x
+
+Horizen
+	$3.64	
+
+4.36%
+	
+$3.61$3.83
+	$29.5K	<0.00%/hr	
+Horizen Sparkline
+	Trade
+EGLD icon
+USD icon
+
+EGLD
+
+Perp
+
+10x
+
+MultiversX
+	$2.12	
+
+5.27%
+	
+$2.09$2.25
+	$26.8K	>0.00%/hr	
+MultiversX Sparkline
+	Trade
+MELANIA icon
+USD icon
+
+MELANIA
+
+Perp
+
+10x
+
+Melania Meme
+	$0.048	
+
+4.65%
+	
+$0.047$0.050
+	$26.5K	>0.00%/hr	
+Melania Meme Sparkline
+	Trade
+MNT icon
+USD icon
+
+MNT
+
+Perp
+
+10x
+
+Mantle
+	$0.36	
+
+4.82%
+	
+$0.37$0.39
+	$26.3K	<0.00%/hr	
+Mantle Sparkline
+	Trade
+ALICE icon
+USD icon
+
+ALICE
+
+Perp
+
+10x
+
+MyNeighborAlice
+	$0.097	
+
+2.84%
+	
+$0.096$0.10
+	$25.3K	<0.00%/hr	
+MyNeighborAlice Sparkline
+	Trade
+ZK icon
+USD icon
+
+ZK
+
+Perp
+
+10x
+
+ZKSync
+	$0.0059	
+
+2.81%
+	
+$0.0057$0.0061
+	$25.3K	>0.00%/hr	
+ZKSync Sparkline
+	Trade
+JASMY icon
+USD icon
+
+JASMY
+
+Perp
+
+10x
+
+JasmyCoin
+	$0.0030	
+
+1.32%
+	
+$0.0030$0.0031
+	$23.9K	>0.00%/hr	
+JasmyCoin Sparkline
+	Trade
+MEW icon
+USD icon
+
+MEW
+
+Perp
+
+10x
+
+Cat in a Dogs World
+	$0.00030	
+
+3.01%
+	
+$0.00029$0.00031
+	$22.5K	>0.00%/hr	
+Cat in a Dogs World Sparkline
+	Trade
+MOODENG icon
+USD icon
+
+MOODENG
+
+Perp
+
+10x
+
+Moo Deng
+	$0.028	
+
+2.83%
+	
+$0.028$0.030
+	$18.1K	<0.00%/hr	
+Moo Deng Sparkline
+	Trade
+MOVR icon
+USD icon
+
+MOVR
+
+Perp
+
+10x
+
+Moonriver
+	$0.81	
+
+0.15%
+	
+$0.79$0.84
+	$17.6K	>0.00%/hr	
+Moonriver Sparkline
+	Trade
+ENS icon
+USD icon
+
+ENS
+
+Perp
+
+10x
+
+Ethereum Name Service
+	$3.24	
+
+5.43%
+	
+$3.22$3.42
+	$16.9K	<0.00%/hr	
+Ethereum Name Service Sparkline
+	Trade
+BAT icon
+USD icon
+
+BAT
+
+Perp
+
+10x
+
+Basic Attention Token
+	$0.070	
+
+5.22%
+	
+$0.068$0.074
+	$15.8K	>0.00%/hr	
+Basic Attention Token Sparkline
+	Trade
+ORDI icon
+USD icon
+
+ORDI
+
+Perp
+
+10x
+
+Ordi
+	$2.56	
+
+2.54%
+	
+$2.55$2.74
+	$15.8K	>0.00%/hr	
+Ordi Sparkline
+	Trade
+NEIRO icon
+USD icon
+
+NEIRO
+
+Perp
+
+10x
+
+Neiro
+	$0.000048	
+
+1.89%
+	
+$0.000047$0.000052
+	$15.7K	<0.00%/hr	
+Neiro Sparkline
+	Trade
+GRT icon
+USD icon
+
+GRT
+
+Perp
+
+10x
+
+The Graph
+	$0.015	
+
+6.39%
+	
+$0.015$0.016
+	$13.7K	>0.00%/hr	
+The Graph Sparkline
+	Trade
+MORPHO icon
+USD icon
+
+MORPHO
+
+Perp
+
+10x
+
+Morpho
+	$1.48	
+
+4.73%
+	
+$1.47$1.59
+	$13.3K	<0.00%/hr	
+Morpho Sparkline
+	Trade
+YFI icon
+USD icon
+
+YFI
+
+Perp
+
+10x
+
+yearn.finance
+	$1,524.29	
+
+3.11%
+	
+$1,512.48$1,595.99
+	$12.9K	-0.20%/hr	
+yearn.finance Sparkline
+	Trade
+CRO icon
+USD icon
+
+CRO
+
+Perp
+
+10x
+
+Cronos
+	$0.036	
+
+4.72%
+	
+$0.036$0.038
+	$11.9K	>0.00%/hr	
+Cronos Sparkline
+	Trade
+COMP icon
+USD icon
+
+COMP
+
+Perp
+
+10x
+
+Compound
+	$17.61	
+
+2.18%
+	
+$17.57$18.25
+	$11.8K	>0.00%/hr	
+Compound Sparkline
+	Trade
+ARC icon
+USD icon
+
+ARC
+
+Perp
+
+10x
+
+AI Rig Complex
+	$0.025	
+
+5.89%
+	
+$0.025$0.027
+	$11.5K	>0.00%/hr	
+AI Rig Complex Sparkline
+	Trade
+AXS icon
+USD icon
+
+AXS
+
+Perp
+
+10x
+
+Axie Infinity Shards
+	$0.61	
+
+5.68%
+	
+$0.61$0.65
+	$11.2K	>0.00%/hr	
+Axie Infinity Shards Sparkline
+	Trade
+SUPER icon
+USD icon
+
+SUPER
+
+Perp
+
+10x
+
+SuperVerse
+	$0.11	
+
+5.39%
+	
+$0.11$0.12
+	$9,729.6	<0.00%/hr	
+SuperVerse Sparkline
+	Trade
+SYN icon
+USD icon
+
+SYN
+
+Perp
+
+10x
+
+Synapse
+	$0.099	
+
+6.21%
+	
+$0.098$0.11
+	$9,564.5	>0.00%/hr	
+Synapse Sparkline
+	Trade
+FLOKI icon
+USD icon
+
+FLOKI
+
+Perp
+
+10x
+
+FLOKI
+	$0.000015	
+
+5.81%
+	
+$0.000015$0.000017
+	$9,302.3	>0.00%/hr	
+FLOKI Sparkline
+	Trade
+POPCAT icon
+USD icon
+
+POPCAT
+
+Perp
+
+10x
+
+Popcat
+	$0.028	
+
+0.29%
+	
+$0.027$0.029
+	$9,256.4	>0.00%/hr	
+Popcat Sparkline
+	Trade
+TRB icon
+USD icon
+
+TRB
+
+Perp
+
+10x
+
+Tellor
+	$12.81	
+
+4.11%
+	
+$12.75$13.56
+	$8,973.7	<0.00%/hr	
+Tellor Sparkline
+	Trade
+CAKE icon
+USD icon
+
+CAKE
+
+Perp
+
+10x
+
+PancakeSwap
+	$1.46	
+
+5.51%
+	
+$1.47$1.57
+	$8,427.6	>0.00%/hr	
+PancakeSwap Sparkline
+	Trade
+DEXE icon
+USD icon
+
+DEXE
+
+Perp
+
+10x
+
+DeXe
+	$1.10	
+
+2.32%
+	
+$1.09$1.15
+	$8,064.7	<0.00%/hr	
+DeXe Sparkline
+	Trade
+FLOW icon
+USD icon
+
+FLOW
+
+Perp
+
+10x
+
+Flow
+	$0.013	
+
+6.68%
+	
+$0.013$0.014
+	$6,135.5	<0.00%/hr	
+Flow Sparkline
+	Trade
+BICO icon
+USD icon
+
+BICO
+
+Perp
+
+10x
+
+Biconomy
+	$0.010	
+
+6.56%
+	
+$0.010$0.011
+	$6,088.8	>0.00%/hr	
+Biconomy Sparkline
+	Trade
+RSR icon
+USD icon
+
+RSR
+
+Perp
+
+10x
+
+Reserve Rights
+	$0.0012	
+
+5.61%
+	
+$0.0011$0.0012
+	$6,033.3	>0.00%/hr	
+Reserve Rights Sparkline
+	Trade
+EWZ icon
+USD icon
+
+EWZ
+
+Perp
+
+10x
+
+EWZ
+	$32.21	
+
+1.32%
+	
+	$6,002.7	<0.00%/hr	
+	Trade
+KAITO icon
+USD icon
+
+KAITO
+
+Perp
+
+10x
+
+Kaito
+	$0.16	
+
+0.70%
+	
+$0.16$0.16
+	$5,984.7	>0.00%/hr	
+Kaito Sparkline
+	Trade
+ROSE icon
+USD icon
+
+ROSE
+
+Perp
+
+10x
+
+Oasis Network
+	$0.0041	
+
+4.99%
+	
+$0.0041$0.0044
+	$5,671.2	>0.00%/hr	
+Oasis Network Sparkline
+	Trade
+CFG icon
+USD icon
+
+CFG
+
+Perp
+
+10x
+
+Centrifuge
+	$0.047	
+
+8.82%
+	
+$0.047$0.052
+	$5,348.8	<0.00%/hr	
+Centrifuge Sparkline
+	Trade
+KAIA icon
+USD icon
+
+KAIA
+
+Perp
+
+10x
+
+Kaia
+	$0.027	
+
+2.20%
+	
+$0.027$0.028
+	$5,311.1	>0.00%/hr	
+Kaia Sparkline
+	Trade
+SYRUP icon
+USD icon
+
+SYRUP
+
+Perp
+
+10x
+
+Syrup
+	$0.071	
+
+6.35%
+	
+$0.071$0.077
+	$4,949.4	>0.00%/hr	
+Syrup Sparkline
+	Trade
+TURBO icon
+USD icon
+
+TURBO
+
+Perp
+
+10x
+
+Turbo
+	$0.00055	
+
+6.18%
+	
+$0.00055$0.00059
+	$4,800.3	>0.00%/hr	
+Turbo Sparkline
+	Trade
+BRETT icon
+USD icon
+
+BRETT
+
+Perp
+
+10x
+
+Brett
+	$0.0032	
+
+3.19%
+	
+$0.0031$0.0033
+	$4,726.8	>0.00%/hr	
+Brett Sparkline
+	Trade
+GOAT icon
+USD icon
+
+GOAT
+
+Perp
+
+10x
+
+Goatseus Maximus
+	$0.011	
+
+3.90%
+	
+$0.011$0.012
+	$4,534.6	>0.00%/hr	
+Goatseus Maximus Sparkline
+	Trade
+USDT icon
+USD icon
+
+USDT
+
+Perp
+
+10x
+
+Tether
+	$1.00	
+
+0.050%
+	
+$1.00$1.00
+	$4,248.2	<0.00%/hr	
+Tether Sparkline
+	Trade
+CATI icon
+USD icon
+
+CATI
+
+Perp
+
+10x
+
+Catizen
+	$0.036	
+
+3.90%
+	
+$0.034$0.037
+	$4,025.3	>0.00%/hr	
+Catizen Sparkline
+	Trade
+PENDLE icon
+USD icon
+
+PENDLE
+
+Perp
+
+10x
+
+Pendle
+	$1.14	
+
+4.78%
+	
+$1.13$1.20
+	$3,750.0	>0.00%/hr	
+Pendle Sparkline
+	Trade
+CHZ icon
+USD icon
+
+CHZ
+
+Perp
+
+10x
+
+Chiliz
+	$0.0085	
+
+3.02%
+	
+$0.0083$0.0089
+	$3,661.7	<0.00%/hr	
+Chiliz Sparkline
+	Trade
+OPN icon
+USD icon
+
+OPN
+
+Perp
+
+10x
+
+Opinion
+	$0.031	
+
+3.64%
+	
+$0.031$0.033
+	$3,495.7	>0.00%/hr	
+Opinion Sparkline
+	Trade
+MANA icon
+USD icon
+
+MANA
+
+Perp
+
+10x
+
+Decentraland
+	$0.053	
+
+3.68%
+	
+$0.053$0.056
+	$3,438.0	>0.00%/hr	
+Decentraland Sparkline
+	Trade
+NOT icon
+USD icon
+
+NOT
+
+Perp
+
+10x
+
+Notcoin
+	$0.00027	
+
+3.42%
+	
+$0.00027$0.00029
+	$3,159.5	>0.00%/hr	
+Notcoin Sparkline
+	Trade
+TLM icon
+USD icon
+
+TLM
+
+Perp
+
+10x
+
+Alien Worlds
+	$0.00090	
+
+3.13%
+	
+$0.00089$0.00093
+	$3,104.4	>0.00%/hr	
+Alien Worlds Sparkline
+	Trade
+MOG icon
+USD icon
+
+MOG
+
+Perp
+
+10x
+
+Mog Coin
+	$0.000000077	
+
+7.00%
+	
+$0.000000076$0.000000083
+	$2,265.2	>0.00%/hr	
+Mog Coin Sparkline
+	Trade
+LUNA2 icon
+USD icon
+
+LUNA2
+
+Perp
+
+10x
+
+Terra 2.0
+	$0.030	
+
+3.65%
+	
+$0.030$0.031
+	$2,222.4	<0.00%/hr	
+Terra 2.0 Sparkline
+	Trade
+LPT icon
+USD icon
+
+LPT
+
+Perp
+
+10x
+
+Livepeer
+	$1.02	
+
+3.31%
+	
+$1.01$1.07
+	$2,179.0	<0.00%/hr	
+Livepeer Sparkline
+	Trade
+C98 icon
+USD icon
+
+C98
+
+Perp
+
+10x
+
+Coin98
+	$0.0085	
+
+1.94%
+	
+$0.0085$0.0090
+	$1,888.2	>0.00%/hr	
+Coin98 Sparkline
+	Trade
+GPS icon
+USD icon
+
+GPS
+
+Perp
+
+10x
+
+GoPlus Security
+	$0.0083	
+
+3.00%
+	
+$0.0080$0.0086
+	$1,837.1	<0.00%/hr	
+GoPlus Security Sparkline
+	Trade
+BIO icon
+USD icon
+
+BIO
+
+Perp
+
+10x
+
+Bio Protocol
+	$0.014	
+
+5.05%
+	
+$0.014$0.015
+	$1,826.9	>0.00%/hr	
+Bio Protocol Sparkline
+	Trade
+CTSI icon
+USD icon
+
+CTSI
+
+Perp
+
+10x
+
+Cartesi
+	$0.019	
+
+1.86%
+	
+$0.019$0.020
+	$1,750.0	<0.00%/hr	
+Cartesi Sparkline
+	Trade
+USDC icon
+USD icon
+
+USDC
+
+Perp
+
+10x
+
+USDC
+	$1.00	
+
+0.00%
+	
+$1.00$1.00
+	$951.5	<0.00%/hr	
+USDC Sparkline
+	Trade
+OPEN icon
+USD icon
+
+OPEN
+
+Perp
+
+10x
+
+OpenLedger
+	$0.072	
+
+7.95%
+	
+$0.072$0.079
+	$856.4	>0.00%/hr	
+OpenLedger Sparkline
+	Trade
+CSPR icon
+USD icon
+
+CSPR
+
+Perp
+
+10x
+
+Casper
+	$0.0017	
+
+3.63%
+	
+$0.0017$0.0018
+	$718.3	<0.00%/hr	
+Casper Sparkline
+	Trade
+ZIG icon
+USD icon
+
+ZIG
+
+Perp
+
+10x
+
+ZigChain
+	$0.027	
+
+0.18%
+	
+$0.027$0.029
+	$193.6	<0.00%/hr	
+ZigChain Sparkline
+	Trade

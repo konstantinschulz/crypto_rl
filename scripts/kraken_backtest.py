@@ -186,7 +186,8 @@ def banded_backtest(
     """Long the top coins with an exit band, vs the equal-weight basket.
 
     All arrays have one row per rebalance. Returns per-period gross excess
-    log returns and the traded weight per coin (|Δw|, for the costs).
+    log returns, the weights held and the traded weight per coin (|Δw|, for
+    the costs).
 
     With ``capital_eur``, a small account's limits apply as in paper trading:
     at most value / ``min_position_eur`` holdings, and no orders below
@@ -198,6 +199,7 @@ def banded_backtest(
     value_eur = capital_eur
     small_account = bool(capital_eur and (min_order_eur or min_position_eur))
     gross, traded = np.zeros(n_periods), np.zeros((n_periods, n_coins))
+    held = np.zeros((n_periods, n_coins))
     basket_log = np.zeros(n_periods)
     active = np.zeros(n_periods, dtype=bool)
     for p in range(n_periods):
@@ -226,6 +228,7 @@ def banded_backtest(
         if small_account and min_order_eur:
             weights = apply_min_orders(weights, drifted, value_eur, min_order_eur)
         traded[p] = np.abs(weights - drifted)
+        held[p] = weights
 
         returns = np.nan_to_num(period_returns[p])
         basket = np.zeros(n_coins)
@@ -244,6 +247,7 @@ def banded_backtest(
         "gross": gross[active],
         "basket": basket_log[active],
         "traded": traded[active],
+        "weights": held[active],
         "active": active,
     }
 

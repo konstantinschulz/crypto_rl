@@ -25,6 +25,9 @@ coin_panel.HOLDOUT_START, as the coin panel does.
 Usage (about an hour for all coins; ~1.5 GB of zips):
     .conda/bin/python scripts/download_binance_derivatives.py
     .conda/bin/python scripts/download_binance_derivatives.py --types funding --symbols BTCUSDT
+    # forward data after the dataset (paper-trading era), kept separate:
+    .conda/bin/python scripts/download_binance_derivatives.py --start 2025-11-01 \
+        --end 2026-11-30 --output-dir data/forward/derivatives
 """
 
 import argparse
@@ -32,6 +35,7 @@ import hashlib
 import io
 import re
 import sys
+import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -80,8 +84,15 @@ def list_archive(session: requests.Session, prefix: str) -> dict[str, str]:
     keys, marker = {}, ""
     while True:
         params = {"prefix": prefix, "marker": marker}
-        response = session.get(LISTING_URL, params=params, timeout=60)
-        response.raise_for_status()
+        for attempt in range(5):
+            try:
+                response = session.get(LISTING_URL, params=params, timeout=60)
+                response.raise_for_status()
+                break
+            except requests.RequestException:
+                if attempt == 4:
+                    raise
+                time.sleep(2**attempt)
         text = response.text
         for key, etag in re.findall(
             r"<Key>([^<]+\.zip)</Key>.*?<ETag>&quot;([^&]+)&quot;</ETag>",
@@ -233,6 +244,12 @@ def main():
         "--symbols", nargs="*", default=None, help="Spot symbols; default all"
     )
     parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=OUTPUT_DIR,
+        help="Where the parquets go (raw zips are shared under the default's raw/)",
+    )
     args = parser.parse_args()
     start, end = pd.Timestamp(args.start), pd.Timestamp(args.end)
 
@@ -291,8 +308,8 @@ def main():
             table["time"] < (end + pd.Timedelta(days=1)).tz_localize("UTC")
         )
         table = table[in_window]
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        out_path = OUTPUT_DIR / f"{data_type}.parquet"
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        out_path = args.output_dir / f"{data_type}.parquet"
         table.to_parquet(out_path, index=False)
         coverage = table.groupby("symbol")["time"].agg(["min", "max", "count"])
         print(
