@@ -10,7 +10,7 @@ import pytest
 from crypto_rl.callbacks import EntropyDecayCallback
 from crypto_rl.config import RLConfig
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "rl"))
 import optuna_search
 
 

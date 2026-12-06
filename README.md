@@ -1,6 +1,11 @@
 # crypto_rl (Refactored Setup)
 This repository focuses on a reward-tuning workflow for reinforcement learning trading agents.
 
+## Where to start
+- **Research status** (what has been tried, what came out, what is open): [`RESEARCH.md`](RESEARCH.md)
+- **Scripts** (data pipeline, signal research, paper trading, RL experiments): [`scripts/README.md`](scripts/README.md)
+- **RL pipeline problems and fixes:** [`ROADMAP.md`](ROADMAP.md)
+
 ## Repository Structure
 - **Training Entrypoint:** `main.py`
 - **Source Code Subfolder:** `crypto_rl/`

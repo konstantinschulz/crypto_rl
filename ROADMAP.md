@@ -1,7 +1,7 @@
 # Roadmap
 
 Last verified against the code: 2026-10-16. Reference run: `latest_results.log`
-(`scripts/run_large.sh`, 4.5M steps, 1 fold, `eval_length 10080`).
+(`scripts/rl/run_large.sh`, 4.5M steps, 1 fold, `eval_length 10080`).
 
 ## TL;DR
 
@@ -44,7 +44,7 @@ Fix the P0 items below before you trust another run or start another Optuna stud
 | 6 | Evaluation can't distinguish skill from luck | **Confirmed, and worse** | Beyond the 7-day window: the "test" set is training data (P0-1). Checkpoint selection, Optuna and the final report all use the **same** slice. With `cv_folds=1`, the final test runs on the short fast-eval slice even though the comment says it runs the full fold ([fold_runner.py:430](crypto_rl/experiment/fold_runner.py#L430); the condition is inverted). The real test fold is about 139 days, not "~70 days". |
 | 7 | Config / doc drift | **Confirmed, and wider** | There are three disagreeing sources: `config.py` defaults (lr 1e-4, clip 0.11, dz 0.50, dd 0.10), `run_large.sh` (dd 0.13, turnover **0.026**), and the logged run (dd **0.16**). Optuna's best `turnover_penalty` was **0.2595**, so `run_large.sh` has a 10× transcription error. `optuna_search.py` now uses 256 units, 18M rows and 3 folds, but the "best params" came from the older setup. |
 | 7 | "pi and qf" is SAC terminology | **Confirmed, and it's a real bug** | It is not just wording. `fold_runner.py` passes `{"pi": ..., "qf": ...}` ([fold_runner.py:309](crypto_rl/experiment/fold_runner.py#L309)). SB3 2.7.1 reads `net_arch.get("vf", [])`, so the critic is a single linear layer. |
-| 8 | HTF lookahead from resampling | **Falsified as stated, but a worse lookahead exists** | No resampling happens. The "HTF" features are EMAs of 1-minute closes ([preprocess_htf_indicators.py](scripts/preprocess_htf_indicators.py)) and are causal. The real leak is a one-bar offset that affects **every** indicator (P0-2). |
+| 8 | HTF lookahead from resampling | **Falsified as stated, but a worse lookahead exists** | No resampling happens. The "HTF" features are EMAs of 1-minute closes ([preprocess_htf_indicators.py](scripts/data_pipeline/preprocess_htf_indicators.py)) and are causal. The real leak is a one-bar offset that affects **every** indicator (P0-2). |
 
 ---
 

@@ -69,7 +69,7 @@ class RLConfig:
     # "excess_log_return": log(PV_t / PV_{t-1}) minus the equal-weight basket's
     # log return; fees are included in PV.
     # "log_return": the portfolio log return alone.
-    # Default chosen by the 2026-10-20 ablation (scripts/reward_ablation.py):
+    # Default chosen by the 2026-10-20 ablation (scripts/rl/reward_ablation.py):
     # the excess variant roughly halved turnover and fees.
     reward_type: str = "excess_log_return"
     skip_multi_seed_eval: bool = True

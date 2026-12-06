@@ -1,7 +1,7 @@
 # Hyperparameter Rationale — `run_large.sh`
 
 > **Purpose:** This document explains the *reasoning* behind each hyperparameter
-> used in `scripts/run_large.sh`. It is intended as living documentation and as
+> used in `scripts/rl/run_large.sh`. It is intended as living documentation and as
 > structured LLM input for diagnosing bot behaviour and identifying improvement
 > opportunities. Update this file whenever you change a value in the launch
 > script.
@@ -116,7 +116,7 @@ Both default to 0 (off).
 
 Run with the old Hold/Buy/Sell action space, before P1-3.
 
-`scripts/reward_ablation.py`: 4 arms × 3 seeds × 600k PPO steps on 3.6M rows,
+`scripts/rl/reward_ablation.py`: 4 arms × 3 seeds × 600k PPO steps on 3.6M rows,
 scored on the 28-day validation slice (2025-12-07 → 2026-01-04). The test
 fold was not used. Over that window the equal-weight basket returned +4.7%.
 Mean ± std over seeds:
@@ -237,7 +237,7 @@ For scale: with 9 assets and 5 weight bins the policy's maximum entropy is
 9 · ln 5 ≈ 14.5 nats, so 0.01 is worth at most about 0.15 per step against a
 reward that `VecNormalize` scales to roughly unit variance.
 
-#### Optuna search space (`scripts/optuna_search.py`, study `crypto_rl_v4`)
+#### Optuna search space (`scripts/rl/optuna_search.py`, study `crypto_rl_v4`)
 
 The study is narrowed to the hyperparameters that remain after P1-1, and its
 first trial is the baseline above (lr 3e-4, ent 0.01, γ 0.99, no drawdown term):
@@ -310,7 +310,7 @@ results (Optuna v4, the reward ablation, the reference strategies) used it.
 
 #### Evidence: rule-based reference strategies (2026-10-21)
 
-`scripts/reference_strategies.py` (ROADMAP P2-2) runs simple rules through the
+`scripts/rl/reference_strategies.py` (ROADMAP P2-2) runs simple rules through the
 same env as the agent, on the 28-day validation slice of the reward ablation
 (2025-12-07 → 2026-01-04, 9 assets). `momentum_Xh` holds each asset with a
 positive X-hour return in a fixed 10% sleeve. `basket_trend_Xh` holds the

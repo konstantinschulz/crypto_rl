@@ -1,89 +1,85 @@
-# Data Preprocessing & Higher Time Frame (HTF) Indicators
+# Scripts
 
-## Overview
-This directory contains scripts and documentation for data preprocessing, environment evaluation, hyperparameter optimization, and execution pipelines.
+Command-line tools around the `crypto_rl` package, grouped by purpose. What
+the research found so far, and what is still open, is in
+[`../RESEARCH.md`](../RESEARCH.md). Every script's module docstring holds
+its details and usage.
 
-### `preprocess_htf_indicators.py`
-Computes Higher Time Frame (HTF) indicators across 1-minute OHLCV crypto datasets without overwriting raw source data.
-
-#### Motivation
-With a typical microstructure observation window of `window_size = 120` to `240` minutes (2–4 hours), moving averages, z-scores, and momentum indicators only capture short-term microstructure noise. An asset may look temporarily "oversold" on a 4-hour timeframe while plunging in a macro downtrend on the daily chart.
-
-By precomputing and embedding multi-timeframe HTF features directly into the dataset and feeding them through `precalculate_static_obs`, the RL agent gains macro awareness (trend alignment vs counter-trend divergence) with minimal additional observation dimensions.
-
----
-
-## Indicators Computed
-
-For each symbol time series (sorted chronologically):
-
-1. **`htf_slope_15m` (15-Minute EMA Slope)**:
-   $$\text{EMA}_{15}(t) = \text{EWM}(\text{close}, \text{span}=15)$$
-   $$\text{htf\_slope\_15m}(t) = \frac{\text{EMA}_{15}(t) - \text{EMA}_{15}(t - 15)}{\text{close}(t) + 10^{-8}}$$
-   - Captures intermediate momentum and micro-trend slope over a 15-minute timeframe.
-
-2. **`htf_slope_1h` (1-Hour EMA Slope)**:
-   $$\text{EMA}_{60}(t) = \text{EWM}(\text{close}, \text{span}=60)$$
-   $$\text{htf\_slope\_1h}(t) = \frac{\text{EMA}_{60}(t) - \text{EMA}_{60}(t - 60)}{\text{close}(t) + 10^{-8}}$$
-   - Captures hourly trend strength and direction.
-
-3. **`htf_regime_24h` (24-Hour / Daily Trend Regime)**:
-   $$\text{EMA}_{1440}(t) = \text{EWM}(\text{close}, \text{span}=1440)$$
-   $$\text{htf\_regime\_24h}(t) = \frac{\text{close}(t) - \text{EMA}_{1440}(t)}{\text{EMA}_{1440}(t) + 10^{-8}}$$
-   - Measures the relative deviation and regime position of the asset against the 24-hour daily trend (protecting the agent from buying into daily cliff drops).
-
----
-
-## Output Dataset Schema
-
-The augmented parquet file contains:
-
-| Column | Type | Description |
-|---|---|---|
-| `symbol` | `dictionary<values=string>` | Trading pair (e.g. `BTCUSDT`) |
-| `open_time` | `int64` | Bar open timestamp in milliseconds |
-| `open_time_dt` | `timestamp[ns, UTC]` | Bar open datetime (UTC) |
-| `open` | `float32` | Open price |
-| `high` | `float32` | High price |
-| `low` | `float32` | Low price |
-| `close` | `float32` | Close price |
-| `volume` | `float32` | Volume |
-| `htf_slope_15m` | `float32` | 15-minute trend slope |
-| `htf_slope_1h` | `float32` | 1-hour trend slope |
-| `htf_regime_24h` | `float32` | 24-hour daily trend regime |
-
----
-
-## Usage
+Run everything from the repository root with the project's environment:
 
 ```bash
-./.conda/bin/python scripts/preprocess_htf_indicators.py \
-    --input binance_spot_1m_last4y_single.parquet \
-    --output binance_spot_1m_last4y_single_htf.parquet \
-    --row-group-size 43200 \
-    --compression zstd
+.conda/bin/python scripts/<folder>/<script>.py --help
 ```
 
----
+| Folder | Purpose |
+| --- | --- |
+| [`data_pipeline/`](data_pipeline) | Build the datasets: the 1-minute parquet's HTF columns, the 15-minute coin panel, Binance derivatives, and the forward data after the dataset |
+| [`signal_research/`](signal_research) | Supervised cross-sectional signal research and the Kraken strategy backtests |
+| [`trading/`](trading) | Paper trading on Kraken: the daily step, live Binance data, Kraken costs, Telegram notifications, the VM setup and its systemd units |
+| [`rl/`](rl) | Experiment drivers for the PPO agent: Optuna, the reward ablation, the reference strategies |
 
-### `reward_ablation.py`
-Short ablation of reward variants (ROADMAP P1-1). It trains PPO for each arm and seed and scores the policy on the full validation slice. It reports behavior (exposure, turnover, fills, share of steps that rebalance) as well as return. The test fold is never touched. Results go to `logs/reward_ablation/`.
+## `data_pipeline/`
 
-```bash
-python scripts/reward_ablation.py build       # build train/val caches and the split once
-python scripts/reward_ablation.py run --arm elr --seed 0 --timesteps 600000 --evals 4
-python scripts/reward_ablation.py summarize
+| Script | What it does |
+| --- | --- |
+| `preprocess_htf_indicators.py` | Adds the HTF columns (15m/1h EMA slopes, 24h regime) to the 1-minute parquet; see [`HTF_INDICATORS.md`](data_pipeline/HTF_INDICATORS.md) |
+| `coin_panel.py` | 15-minute panel of all 71 coins (features, prices, tradable mask) from the parquet; the Binance derivatives features; `--include-holdout` builds the full panel |
+| `download_binance_derivatives.py` | Binance USDⓈ-M metrics, funding and premium history from data.binance.vision (`--output-dir` for the forward data) |
+| `forward_data.py` | Data after the dataset (2025-11 → 2026-11): `download` spot klines, build the `panel`, `predict` with the frozen paper model, `refit` a walk-forward ridge |
+
+## `signal_research/`
+
+| Script | What it does |
+| --- | --- |
+| `signal_probe.py` | Ridge/MLP probes from the agent's features to forward cross-sectional returns, per fold |
+| `signal_walk_forward.py` | Monthly walk-forward of the cross-sectional signal on the coin panel (`--derivatives`, `--horizon-days`, `--save-predictions`) |
+| `spike_economics.py` | Top-fraction backtest helpers and the model-free "spike" signals |
+| `kraken_backtest.py` | Low-turnover portfolio constructions under Kraken costs (smoothing, weekly rebalance, exit band, weight cap, small-account limits); the frozen strategy's `select_weights` is shared with paper trading |
+| `trend_filter.py` | 200-day trend filter on top of the frozen strategy (it failed) |
+| `hedge_backtest.py` | The frozen strategy plus a short-perp leg (basket, BTC or bottom quarter); `--forward` runs it on the forward data, `--kraken-perps` limits shorts to Kraken's perps |
+
+## `trading/`
+
+| File | What it does |
+| --- | --- |
+| `paper_trade.py` | `fit` the frozen model, `init` an account, run the daily `step`, print a `report` |
+| `live_data.py` | Binance REST data in the training format (spot klines, futures metrics, funding, premium) and the live coin panel; `--parity` checks it against the archives |
+| `kraken_costs.py` | Kraken pairs, fee tiers and a spread snapshot (run daily before the step) |
+| `kraken_perps_min_position_sizes.py` | Minimum order sizes of Kraken Futures' perpetuals |
+| `notify.py` | Telegram summary after each step and an alert when the step fails |
+| `copy_from_vm.sh` | Copies the VM's `data/paper` to `data/paper_vm` (fill in the VM's address) |
+| `systemd/` | User units: the daily step at 01:35 UTC and its failure alert |
+| `vm/setup.sh` | Sets up (or, without arguments, updates) the paper trader on a 1 GB VM |
+
+**After moving the scripts (2026-12-03), the VM needs one update:** its
+installed units still call `scripts/paper_trade.py`. After `git pull` on the
+VM, run `scripts/trading/vm/setup.sh` without arguments once; it rewrites the
+units for the new paths and keeps the data and the paper account.
+
+## `rl/`
+
+| File | What it does |
+| --- | --- |
+| `run_large.sh` | The reference PPO run (`main.py` with the full settings) |
+| `run_zero_fee_val.sh` | The zero-fee diagnostic run, scored on the validation slices |
+| `optuna_search.py`, `run_optuna_workers.sh`, `prebuild_cache.py`, `reset_optuna.sh` | Optuna search over PPO hyperparameters with parallel CPU workers (build the caches first; `reset_optuna.sh` deletes the study and caches) |
+| `reward_ablation.py`, `reference_strategies.py` | Reward ablation (ROADMAP P1-1) and rule-based reference strategies (P2-2); see [`EXPERIMENTS.md`](rl/EXPERIMENTS.md) |
+| `print_profiling_results.py` | Prints a cProfile dump |
+| `start_streamlit_server.sh` | Starts the training dashboard (`streamlit_dashboard.py`) |
+
+## Imports between scripts
+
+Each folder is a package. A script that needs code from another folder puts
+`scripts/` on `sys.path` and imports by package:
+
+```python
+# scripts/, so the sibling folders import as packages
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from data_pipeline import coin_panel
+from signal_research.kraken_backtest import select_weights
 ```
 
-Arms: `lr` (`log_return`), `elr` (`excess_log_return`), and `lr_dd` / `elr_dd` (the same with `drawdown_penalty_coef` 0.5). The module docstring has the command for running all arms in parallel. The 2026-10-20 results are summarized in `HYPERPARAMETER_RATIONALE.md`.
-
----
-
-### `reference_strategies.py`
-Scores the rule-based reference strategies (ROADMAP P2-2, `crypto_rl/experiment/reference_strategies.py`) on the full validation slice of the reward ablation, next to the passive baselines over the same bars. They run through the same env as the agent, with the same action space, fees, rebalance band and decision interval. No training is involved, and the test fold is never touched. Results go to `logs/reference_strategies/`. The final test report of every run (`main.py`) also logs these strategies over the test window.
-
-```bash
-python scripts/reward_ablation.py build       # the caches, once (shared with the ablation)
-python scripts/reference_strategies.py        # with the configured fee
-python scripts/reference_strategies.py --fee-rate 0 --decision-interval 60
-```
+The scripts in `rl/` import only each other, by bare module name, since they
+always run from their own folder. A script that needs the `crypto_rl`
+package adds the repository root (`parents[2]`) to `sys.path` as well.
