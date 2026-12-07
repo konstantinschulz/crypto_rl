@@ -10,6 +10,7 @@ environment is broken.
 
 Usage (the systemd units run the first two):
     python scripts/trading/notify.py daily               # after each step
+    python scripts/trading/notify.py perp                # after each perp step
     python scripts/trading/notify.py failure UNIT        # OnFailure: log tail of UNIT
     python scripts/trading/notify.py test
     python scripts/trading/notify.py daily --print       # show, don't send
@@ -29,6 +30,7 @@ from pathlib import Path
 
 repo_root = Path(__file__).resolve().parents[2]
 PAPER_DIR = repo_root / "data" / "paper"
+PERP_DIR = repo_root / "data" / "perp_paper"
 CONFIG_PATH = Path.home() / ".config" / "crypto_rl" / "telegram.env"
 API_URL = "https://api.telegram.org/bot{token}/{method}"
 MAX_MESSAGE = 4096  # Telegram's limit, in characters
@@ -313,6 +315,87 @@ def daily_message() -> str:
     return "\n".join(lines)
 
 
+def perp_message() -> str:
+    """Status of the long-short perp paper book (perp_paper_trade.py)."""
+    state = json.loads((PERP_DIR / "state.json").read_text())
+    equity = read_csv(PERP_DIR / "equity.csv")
+    if not equity:
+        return "<b>Perp paper trading</b>\nNo step has run yet."
+    last = equity[-1]
+    now = datetime.fromisoformat(last["time"])
+    decision = datetime.fromisoformat(last["decision_time"])
+    value = float(last["equity_usd"])
+    capital = float(state["capital_usd"])
+    usd_per_eur = float(last["usd_per_eur"])
+
+    lines = [
+        f"<b>Perps long-short · {decision:%a %Y-%m-%d %H:%M} UTC</b>",
+        (
+            f"Equity <b>${value:,.2f}</b> (€{value / usd_per_eur:,.2f}; liquidation "
+            f"${float(last['liquidation_usd']):,.2f})"
+        ),
+        (
+            f"Long ${float(last['long_usd']):,.2f} ({last['n_long']}), short "
+            f"${float(last['short_usd']):,.2f} ({last['n_short']})"
+        ),
+        "",
+        (
+            f"Since start ({(now - datetime.fromisoformat(state['created'])).days} d): "
+            f"<b>{pct(value / capital - 1)}</b> in USD; fees ${state['fees_usd']:,.2f}, "
+            f"funding paid ${state['funding_usd']:+,.2f}"
+        ),
+    ]
+    week_ago = [
+        r
+        for r in equity
+        if datetime.fromisoformat(r["time"]) <= now - timedelta(days=6, hours=12)
+    ]
+    if week_ago:
+        lines.append(f"Last 7 d: {pct(value / float(week_ago[-1]['equity_usd']) - 1)}")
+    ics = [float(r["rank_ic"]) for r in equity if r["rank_ic"] not in ("", "nan")]
+    if ics:
+        lines.append(
+            f"Weekly rank IC: last {ics[-1]:+.3f}, mean {sum(ics) / len(ics):+.3f} "
+            f"({len(ics)} weeks)"
+        )
+
+    trades = [t for t in read_csv(PERP_DIR / "trades.csv") if t["time"] == last["time"]]
+    lines.append("")
+    if trades:
+        traded = sum(float(t["value_usd"]) for t in trades)
+        fees = sum(float(t["fee_usd"]) for t in trades)
+        slippage = sum(float(t["slippage_usd"]) for t in trades)
+        lines.append(
+            f"<b>Rebalanced:</b> {len(trades)} trades, ${traded:,.2f} traded, "
+            f"fees ${fees:,.2f}, slippage ${slippage:,.2f}"
+        )
+    elif state.get("last_rebalance"):
+        due = datetime.fromisoformat(state["last_rebalance"]) + timedelta(
+            days=7, hours=-1
+        )
+        next_rebalance = decision + timedelta(
+            days=max(1, math.ceil((due - decision) / timedelta(days=1)))
+        )
+        lines.append(f"No rebalance; next on {next_rebalance:%a %Y-%m-%d}")
+
+    positions = [p.rsplit(":", 1) for p in last["positions"].split(";") if p]
+    body = [
+        [coin(s), "long" if float(w) > 0 else "short", f"{abs(float(w)):.1%}"]
+        for s, w in positions
+    ]
+    lines.append(f"<b>Positions ({len(body)})</b>, share of equity:")
+    lines.append(table(["coin", "side", "weight"], body))
+
+    if last["stale"]:
+        stale = ", ".join(coin(s) for s in last["stale"].split(";"))
+        lines.append(f"\n⚠️ Stale data, excluded today: {html.escape(stale)}")
+    if decision.date() < datetime.now(decision.tzinfo).date() - timedelta(days=1):
+        lines.append(
+            f"\n⚠️ The latest step is from {decision:%Y-%m-%d}: is the timer running?"
+        )
+    return "\n".join(lines)
+
+
 def failure_message(unit: str) -> str:
     """The unit failed: say so, with the tail of its log."""
     try:
@@ -338,13 +421,15 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     daily = commands.add_parser("daily", help="Summary after the latest step")
     daily.add_argument("--print", action="store_true", help="Print, don't send")
+    perp = commands.add_parser("perp", help="Summary after the latest perp step")
+    perp.add_argument("--print", action="store_true", help="Print, don't send")
     failure = commands.add_parser("failure", help="Alert that a unit failed")
     failure.add_argument("unit")
     commands.add_parser("test", help="Send a test message")
     args = parser.parse_args()
 
-    if args.command == "daily":
-        message = daily_message()
+    if args.command in ("daily", "perp"):
+        message = daily_message() if args.command == "daily" else perp_message()
         if args.print:
             print(message)
             return

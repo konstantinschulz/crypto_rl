@@ -8,6 +8,10 @@
 #
 #   tar -czf paper_bundle.tar.gz data/paper/model.npz data/kraken/pairs.csv
 #
+# The long-short perp book (scripts/trading/perp_paper_trade.py) runs too when
+# its model is there: add data/perp_paper/model.npz to the bundle, or copy it
+# to the VM and rerun this script without arguments.
+#
 # Optionally add data/live (~65 MB) for a warm start; without it the first
 # step fills the cache from Binance itself (~45 min). Then, on the VM:
 #
@@ -47,12 +51,20 @@ test -f data/paper/model.npz && test -f data/kraken/pairs.csv
 if [[ ! -f data/paper/state.json ]]; then
     .venv/bin/python scripts/trading/paper_trade.py init --capital-eur "$capital"
 fi
+perp=false
+if [[ -f data/perp_paper/model.npz ]]; then
+    perp=true
+    if [[ ! -f data/perp_paper/state.json ]]; then
+        .venv/bin/python scripts/trading/perp_paper_trade.py init --capital-eur "$capital"
+    fi
+fi
 
 # The units point at the research machine's checkout and conda env; rewrite
 # them for this checkout and its venv
 units=~/.config/systemd/user
 mkdir -p "$units"
-for unit in paper-trade.service paper-trade-failure.service paper-trade.timer; do
+for unit in {,perp-}paper-trade.service {,perp-}paper-trade-failure.service \
+    {,perp-}paper-trade.timer; do
     sed -e "s|%h/dev/crypto_rl/.conda/bin/python|$repo/.venv/bin/python|g" \
         -e "s|%h/dev/crypto_rl|$repo|g" \
         "scripts/trading/systemd/$unit" >"$units/$unit"
@@ -61,4 +73,9 @@ done
 sudo loginctl enable-linger "$USER"
 systemctl --user daemon-reload
 systemctl --user enable --now paper-trade.timer
-systemctl --user list-timers paper-trade.timer
+timers=(paper-trade.timer)
+if $perp; then
+    systemctl --user enable --now perp-paper-trade.timer
+    timers+=(perp-paper-trade.timer)
+fi
+systemctl --user list-timers "${timers[@]}"

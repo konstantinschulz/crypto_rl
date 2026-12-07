@@ -214,11 +214,13 @@ def refit_predictions_path(refit_days: int) -> Path:
     return PREDICTIONS_PATH.with_name(f"preds_h7_forward_refit{refit_days}.npz")
 
 
-def refit(refit_days: int, first_refit: str = "2026-02-01") -> None:
-    """Walk-forward ridge over the forward period (see the module docstring)."""
-    from signal_research import signal_probe
-    from signal_research.signal_walk_forward import standardization_stats, standardize
+def combined_panel() -> tuple[dict, dict, int]:
+    """The full panel (2022 → 2026-01-31) continued by the forward panel.
 
+    Returns the combined panel with its derivatives features under
+    "derivatives" (array) and "derivative_names", the forward panel, and the
+    forward row where the combined panel continues (the seam).
+    """
     full = coin_panel.load_panel(include_holdout=True)
     full_derivatives, derivative_names = coin_panel.derivatives_features(full)
     forward = load_forward_panel()
@@ -237,8 +239,35 @@ def refit(refit_days: int, first_refit: str = "2026-02-01") -> None:
     panel = {k: np.concatenate([full[k], forward[k][seam:]]) for k in keys}
     for k in ("symbols", "feature_names", "lag_names", "macro_names"):
         panel[k] = full[k]
-    derivatives = np.concatenate([full_derivatives, forward["derivatives"][seam:]])
-    del full, full_derivatives
+    panel["derivatives"] = np.concatenate(
+        [full_derivatives, forward["derivatives"][seam:]]
+    )
+    panel["derivative_names"] = derivative_names
+    return panel, forward, seam
+
+
+def combined_funding() -> pd.DataFrame:
+    """Binance funding settlements, the dataset's archive plus the forward one."""
+    frames = [
+        pd.read_parquet(directory / "funding.parquet")
+        for directory in (coin_panel.DERIVATIVES_DIR, DERIVATIVES_DIR)
+    ]
+    return (
+        pd.concat(frames, ignore_index=True)
+        .drop_duplicates(["symbol", "time"])
+        .sort_values(["symbol", "time"])
+        .reset_index(drop=True)
+    )
+
+
+def refit(refit_days: int, first_refit: str = "2026-02-01") -> None:
+    """Walk-forward ridge over the forward period (see the module docstring)."""
+    from signal_research import signal_probe
+    from signal_research.signal_walk_forward import standardization_stats, standardize
+
+    panel, forward, seam = combined_panel()
+    derivatives = panel.pop("derivatives")
+    derivative_names = panel.pop("derivative_names")
     features, names = coin_panel.model_features(panel, (derivatives, derivative_names))
     del derivatives
     n_times, n_coins, _ = features.shape

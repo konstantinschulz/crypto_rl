@@ -1,0 +1,11 @@
+[Unit]
+Description=Crypto RL perp paper trading: daily after the 01:27 UTC decision time
+
+[Timer]
+# After paper-trade.timer (01:35); the lock orders them if they overlap
+OnCalendar=*-*-* 01:45:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

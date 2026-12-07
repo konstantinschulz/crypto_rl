@@ -37,18 +37,22 @@ Run everything from the repository root with the project's environment:
 | `kraken_backtest.py` | Low-turnover portfolio constructions under Kraken costs (smoothing, weekly rebalance, exit band, weight cap, small-account limits); the frozen strategy's `select_weights` is shared with paper trading |
 | `trend_filter.py` | 200-day trend filter on top of the frozen strategy (it failed) |
 | `hedge_backtest.py` | The frozen strategy plus a short-perp leg (basket, BTC or bottom quarter); `--forward` runs it on the forward data, `--kraken-perps` limits shorts to Kraken's perps |
+| `breakeven.py` | Long-short perp books at 1× for 5 signals × 5 horizons (1h → 7d), plain or with an exit band, under Kraken Futures costs: break-even cost per unit traded and net return |
+| `robustness.py` | The best books from `breakeven.py` across rebalance phases, neighbouring settings, doubled costs, a €100 book, without their top coins, and against random placebo signals |
 
 ## `trading/`
 
 | File | What it does |
 | --- | --- |
 | `paper_trade.py` | `fit` the frozen model, `init` an account, run the daily `step`, print a `report` |
+| `perp_paper_trade.py` | The same commands for the long-short perp book (candidate A of `robustness.py`) on Kraken Futures, in `data/perp_paper/` |
 | `live_data.py` | Binance REST data in the training format (spot klines, futures metrics, funding, premium) and the live coin panel; `--parity` checks it against the archives |
 | `kraken_costs.py` | Kraken pairs, fee tiers and a spread snapshot (run daily before the step) |
+| `kraken_futures_costs.py` | Kraken Futures perpetuals (size steps, fee schedules) and order-book snapshots: spread, slippage of €5–1000 market orders, funding |
 | `kraken_perps_min_position_sizes.py` | Minimum order sizes of Kraken Futures' perpetuals |
 | `notify.py` | Telegram summary after each step and an alert when the step fails |
-| `copy_from_vm.sh` | Copies the VM's `data/paper` to `data/paper_vm` (fill in the VM's address) |
-| `systemd/` | User units: the daily step at 01:35 UTC and its failure alert |
+| `copy_from_vm.sh` | Copies the VM's `data/paper` and `data/perp_paper` to `data/paper_vm` and `data/perp_paper_vm` (fill in the VM's address) |
+| `systemd/` | User units: the daily spot step at 01:35 UTC, the perp step at 01:45 UTC, and their failure alerts |
 | `vm/setup.sh` | Sets up (or, without arguments, updates) the paper trader on a 1 GB VM |
 
 **After moving the scripts (2026-12-03), the VM needs one update:** its

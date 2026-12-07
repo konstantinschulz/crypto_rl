@@ -1,6 +1,6 @@
 # Research status
 
-Last updated: 2026-12-03. This file records what has been tried, what came
+Last updated: 2026-12-06. This file records what has been tried, what came
 out, and what is still open. [`ROADMAP.md`](ROADMAP.md) covers the RL
 pipeline's bugs and fixes, and [`HYPERPARAMETER_RATIONALE.md`](HYPERPARAMETER_RATIONALE.md)
 its settings. Scripts are indexed in [`scripts/README.md`](scripts/README.md).
@@ -18,9 +18,13 @@ its settings. Scripts are indexed in [`scripts/README.md`](scripts/README.md).
 - **Shorting removes market risk, not the lack of edge.** A short perpetual
   leg cut the 2025 drawdown from about 60% to 10–18%. On the fresh data,
   the hedged versions ended between −2% and −12%.
-- **Status:** the paper trader keeps running on the VM as a live record.
-  Nothing justifies real money. A new attempt needs a genuinely new idea,
-  tested only on data after it is written down.
+- **Perps change the cost picture.** Kraken Futures costs ~12 bp per unit
+  traded (vs ~90 bp on spot). A weekly long-short version of the same ridge
+  made +0.32/yr (t 3.3) on 2023-01 → 2026-11, robust to phase, settings,
+  doubled costs and placebos, but on data already used, and ~0 in 2025.
+- **Status:** the spot paper trader keeps running on the VM as a live record.
+  The long-short perp book (A) is paper-traded from 2026-12 as the
+  out-of-sample test. Nothing justifies real money yet.
 
 ## Timeline
 
@@ -42,6 +46,9 @@ its settings. Scripts are indexed in [`scripts/README.md`](scripts/README.md).
 | 2026-12-02 | Does shorting help? (backtest 2023-01 → 2026-01) | Short basket/bottom quarter: drawdown 10–18% instead of 68%; holdout year −3 to −6%. BTC as a hedge fails. 3× leverage nearly liquidates; 2× is safe | `scripts/signal_research/hedge_backtest.py` |
 | 2026-12-03 | Does it hold on fresh data? (Feb–Nov 2026, never seen) | No: rank IC −0.02 (t −0.9); long-only −41% vs basket −27%; hedged −3 to −7% | `scripts/data_pipeline/forward_data.py`, `hedge_backtest.py --forward` |
 | 2026-12-03 | Is the model just stale? | No: refitting every 90 or 30 days gives the same IC (−0.020 / −0.022) and −2 to −12% hedged | `forward_data.py refit` |
+| 2026-12-06 | Kraken perps: which horizon clears costs? (long-short at 1×, 2023-01 → 2026-11, all seen data) | Taker cost ~12 bp per unit traded (0.05% + half spread; 61 coins have perps). 1h/4h: real IC (+0.05) but break-even 1–2 bp, so −2 to −17/yr. 3–7 days with an exit band: ridge 7d +0.32/yr (t 3.3), −long/short ratio +0.15–0.22/yr (t ~2), −funding +0.11–0.13/yr (t ~1). Nearly everything is flat or negative in 2025; 50 combinations tried | `scripts/trading/kraken_futures_costs.py`, `scripts/signal_research/breakeven.py` |
+| 2026-12-06 | Are the best perp books robust? | A (7d ridge, banded): positive in all 7 weekday phases (+0.16…+0.38/yr) and all 11 neighbouring settings; costs ×2 +0.29 (t 3.0); €100 book +0.30 (t 2.8); without its top 3 coins +0.24 (t 2.5); beats 100/100 placebos. B (1d −long/short ratio, banded): positive everywhere but rests on 3 coins (without them t 1.1). C (7d −funding): fails (t ≤ 1.2, top-10% variants lose) | `scripts/signal_research/robustness.py` |
+| 2026-12-06 | Paper-trade A on Kraken perps | Started: rules frozen below, model fit on everything through 2026-11-30 (in-sample r 0.059), €100 at 1× | `scripts/trading/perp_paper_trade.py` |
 
 ## Results in detail
 
@@ -76,6 +83,25 @@ was chosen.
   2× the worst week used 57–68%.
 - **Kraken Futures:** lists 57 of the 71 coins, with minimum sizes of
   ≤ €5 (mostly ~€0.10); see `docs/kraken_coins_with_perpetual_futures.txt`.
+
+### Long-short perp book A: paper test (frozen 2026-12-06)
+
+- **Model:** 7-day ridge, same 69 features and recipe as the walk-forward,
+  fit once on 2022-02 → 2026-11-30 (`data/perp_paper/model.npz`). No refit
+  until the review.
+- **Book:** coins with a Kraken PF_ perp, fresh data and a size step ≤ €1.
+  Weekly: long the top 20%, short the bottom 20% of raw predictions (≤10 per
+  side), keep a holding while it ranks in its side's top 40%. 0.5 × equity
+  per side (1× gross).
+- **Simulation:** market orders through the live order book, 0.05% taker,
+  Kraken's hourly funding, accounted in USD.
+- **Review after 3 months (~2027-03-07, ~13 rebalances):** the net USD
+  return. The backtest made +0.32/yr with a weekly sd of ~2.6%, so 13 weeks
+  should give about +7% ± 9%: even a real edge ends negative ~20% of the
+  time, and only a loss beyond ~−10% clearly contradicts it. The weekly
+  rank IC is logged for information only; the backtest's mean IC was −0.003
+  (the edge sits in the extreme coins, not the whole ranking). Real money
+  (€100, 1×) only after a positive review.
 
 ### Earlier findings that still hold
 

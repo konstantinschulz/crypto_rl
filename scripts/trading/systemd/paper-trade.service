@@ -16,7 +16,9 @@ WorkingDirectory=%h/dev/crypto_rl
 # A Kraken spread snapshot first (feeds the cost model); its failure must not
 # stop the step
 ExecStart=-%h/dev/crypto_rl/.conda/bin/python scripts/trading/kraken_costs.py
-ExecStart=%h/dev/crypto_rl/.conda/bin/python scripts/trading/paper_trade.py step
+# The lock keeps it from updating the shared Binance cache (data/live) at the
+# same time as perp-paper-trade.service
+ExecStart=/usr/bin/flock %h/dev/crypto_rl/data/live.lock %h/dev/crypto_rl/.conda/bin/python scripts/trading/paper_trade.py step
 # The daily Telegram summary; without ~/.config/crypto_rl/telegram.env it
 # just fails, which must not fail the step
 ExecStart=-%h/dev/crypto_rl/.conda/bin/python scripts/trading/notify.py daily
