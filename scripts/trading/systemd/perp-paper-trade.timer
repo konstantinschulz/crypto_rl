@@ -2,8 +2,9 @@
 Description=Crypto RL perp paper trading: daily after the 01:27 UTC decision time
 
 [Timer]
-# After paper-trade.timer (01:35); the lock orders them if they overlap
-OnCalendar=*-*-* 01:45:00 UTC
+OnCalendar=*-*-* 01:35:00 UTC
+# Catch up after the machine was off or asleep; the step uses that day's
+# 01:27 UTC data and the current Kraken quotes
 Persistent=true
 RandomizedDelaySec=120
 

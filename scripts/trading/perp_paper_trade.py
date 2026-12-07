@@ -56,7 +56,6 @@ from signal_research.breakeven import side_weights
 from signal_research.signal_walk_forward import standardization_stats, standardize
 
 from trading import kraken_futures_costs, live_data
-from trading.paper_trade import append_csv, daily_decision_time
 
 repo_root = Path(__file__).resolve().parents[2]
 PERP_DIR = repo_root / "data" / "perp_paper"
@@ -80,6 +79,9 @@ TAKER_FEE = 0.0005
 MIN_UNIVERSE = 30
 # Ignore position changes worth less than this (USD): rounding dust
 MIN_TRADE_USD = 0.5
+# Daily decision time of the training grid's later years (see live_data
+# GRID_OFFSET_MINUTES)
+DECISION_TIME_OF_DAY = pd.Timedelta(hours=1, minutes=27)
 
 
 # --- model ---------------------------------------------------------------
@@ -235,6 +237,18 @@ def funding_paid(
 
 
 # --- state ---------------------------------------------------------------
+
+
+def daily_decision_time(now: pd.Timestamp) -> pd.Timestamp:
+    """The latest daily decision time (01:27 UTC) that has passed."""
+    today = now.floor("D") + DECISION_TIME_OF_DAY
+    return today if now >= today else today - pd.Timedelta(days=1)
+
+
+def append_csv(path: Path, rows: list[dict]) -> None:
+    if rows:
+        frame = pd.DataFrame(rows)
+        frame.to_csv(path, mode="a", header=not path.exists(), index=False)
 
 
 def load_state() -> dict:

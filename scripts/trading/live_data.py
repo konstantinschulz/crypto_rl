@@ -49,8 +49,11 @@ repo_root = Path(__file__).resolve().parents[2]
 LIVE_DIR = repo_root / "data" / "live"
 KLINES_DIR = LIVE_DIR / "klines"
 LIVE_DERIVATIVES_DIR = LIVE_DIR / "derivatives"
-# The frozen paper-trading model (scripts/trading/paper_trade.py); a small VM gets this
-# file instead of the coin panel
+# The perp paper trader's model (scripts/trading/perp_paper_trade.py); a small
+# VM gets this file instead of the coin panel
+PERP_MODEL_PATH = repo_root / "data" / "perp_paper" / "model.npz"
+# The retired spot paper trader's frozen model (2026-10-28; its code is in git
+# history); forward_data.py still scores the forward period with it
 PAPER_MODEL_PATH = repo_root / "data" / "paper" / "model.npz"
 SPOT_URL = "https://data-api.binance.vision/api/v3"
 FUTURES_URL = "https://fapi.binance.com"
@@ -112,10 +115,10 @@ class Client:
 
 def dataset_symbols() -> list[str]:
     """The coins the model was trained on (its cross-section): from the coin
-    panel, or from the paper-trading model where the panel is missing."""
+    panel, or from the perp paper model where the panel is missing."""
     path = coin_panel.PANEL_PATH
     if not path.exists():
-        path = PAPER_MODEL_PATH
+        path = PERP_MODEL_PATH
     with np.load(path) as f:
         return [str(s) for s in f["symbols"]]
 

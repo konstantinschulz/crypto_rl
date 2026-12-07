@@ -22,9 +22,9 @@ its settings. Scripts are indexed in [`scripts/README.md`](scripts/README.md).
   traded (vs ~90 bp on spot). A weekly long-short version of the same ridge
   made +0.32/yr (t 3.3) on 2023-01 → 2026-11, robust to phase, settings,
   doubled costs and placebos, but on data already used, and ~0 in 2025.
-- **Status:** the spot paper trader keeps running on the VM as a live record.
-  The long-short perp book (A) is paper-traded from 2026-12 as the
-  out-of-sample test. Nothing justifies real money yet.
+- **Status:** the long-short perp book (A) is paper-traded on the VM from
+  2026-12-07 as the out-of-sample test. The spot paper trader was stopped
+  and removed on 2026-12-07. Nothing justifies real money yet.
 
 ## Timeline
 
@@ -40,7 +40,7 @@ its settings. Scripts are indexed in [`scripts/README.md`](scripts/README.md).
 | 2026-10-27 | Do Binance derivatives features help? | Yes, at first: the decile spread rose to t 2.4 (funding, open interest, long/short ratios) | `scripts/data_pipeline/download_binance_derivatives.py` |
 | 2026-10-27 | Which venue? | The user is in the EU. MEXC and Binance are unavailable, so Kraken was chosen (0.40/0.80% maker/taker at the entry tier, ~10 bp spread). The strategy has to trade far less | `scripts/trading/kraken_costs.py` |
 | 2026-10-28 | Can a low-turnover version pay Kraken's costs? | Research period: 7d ridge, top 25%, weekly, exit band, +0.42/yr net excess (t 2.8). Fold-3 holdout, used once: +0.16/yr (t 0.8), while the long-only book lost ~40% | `scripts/signal_research/kraken_backtest.py` |
-| 2026-10-28 | Paper trading | The frozen strategy runs daily. Live features match training bit for bit (except btc_corr, r 0.9999). A €100 account holds ≤16 coins | `scripts/trading/paper_trade.py` |
+| 2026-10-28 | Paper trading | The frozen strategy runs daily. Live features match training bit for bit (except btc_corr, r 0.9999). A €100 account holds ≤16 coins | `scripts/trading/paper_trade.py` (removed 2026-12-07, in git history) |
 | 2026-11-02 | Deployment | Oracle free VM in Frankfurt (1 GB RAM), €100 paper account from 2026-11-03, Telegram summaries | `scripts/trading/vm/setup.sh`, `notify.py` |
 | 2026-11-03 | Can a trend filter avoid bear markets? | No: a 200-day BTC filter cut returns from +36% to +16%/yr with the same 68% drawdown; altcoins fell while BTC stayed above its average | `scripts/signal_research/trend_filter.py` |
 | 2026-12-02 | Does shorting help? (backtest 2023-01 → 2026-01) | Short basket/bottom quarter: drawdown 10–18% instead of 68%; holdout year −3 to −6%. BTC as a hedge fails. 3× leverage nearly liquidates; 2× is safe | `scripts/signal_research/hedge_backtest.py` |
@@ -49,6 +49,7 @@ its settings. Scripts are indexed in [`scripts/README.md`](scripts/README.md).
 | 2026-12-06 | Kraken perps: which horizon clears costs? (long-short at 1×, 2023-01 → 2026-11, all seen data) | Taker cost ~12 bp per unit traded (0.05% + half spread; 61 coins have perps). 1h/4h: real IC (+0.05) but break-even 1–2 bp, so −2 to −17/yr. 3–7 days with an exit band: ridge 7d +0.32/yr (t 3.3), −long/short ratio +0.15–0.22/yr (t ~2), −funding +0.11–0.13/yr (t ~1). Nearly everything is flat or negative in 2025; 50 combinations tried | `scripts/trading/kraken_futures_costs.py`, `scripts/signal_research/breakeven.py` |
 | 2026-12-06 | Are the best perp books robust? | A (7d ridge, banded): positive in all 7 weekday phases (+0.16…+0.38/yr) and all 11 neighbouring settings; costs ×2 +0.29 (t 3.0); €100 book +0.30 (t 2.8); without its top 3 coins +0.24 (t 2.5); beats 100/100 placebos. B (1d −long/short ratio, banded): positive everywhere but rests on 3 coins (without them t 1.1). C (7d −funding): fails (t ≤ 1.2, top-10% variants lose) | `scripts/signal_research/robustness.py` |
 | 2026-12-06 | Paper-trade A on Kraken perps | Started: rules frozen below, model fit on everything through 2026-11-30 (in-sample r 0.059), €100 at 1× | `scripts/trading/perp_paper_trade.py` |
+| 2026-12-07 | Focus on perps | Spot paper trader stopped and removed from the VM and the repo (code in git history; the VM keeps its account in `data/paper/`, copied up to 2026-12-02 to `data/paper_vm/`) | `scripts/trading/vm/setup.sh` |
 
 ## Results in detail
 
@@ -137,14 +138,16 @@ forward/paper trading.
   - `data/binance_derivatives/`, `data/forward/`
   - `data/predictions/`: walk-forward and forward predictions
 - **Paper trading:**
-  - local test account in `data/paper/`
-  - the VM's account copied to `data/paper_vm/` with `scripts/trading/copy_from_vm.sh`
+  - perps: the VM's account in `data/perp_paper/` (copy with
+    `scripts/trading/copy_from_vm.sh`), the desktop's test account in
+    `data/perp_paper/`; operations in `scripts/trading/vm/README.md`
+  - spot (retired): the frozen model and a local account in `data/paper/`,
+    the VM's account up to 2026-12-02 in `data/paper_vm/`
 - **RL runs:** `logs/`, the Optuna study `optuna.db`.
 
 ## Open options
 
-1. **Stop or keep the paper trader.** It costs nothing and is a live record,
-   but it trades a signal with no edge.
+1. **Review the perp paper book** around 2027-03-07 by its frozen rule.
 2. **A new signal idea**, written down and frozen before testing, judged on
    data after 2026-11-30. Examples not tried yet: other data sources, other
    horizons or vol-scaled targets, maker execution.

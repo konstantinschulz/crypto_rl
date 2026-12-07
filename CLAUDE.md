@@ -73,6 +73,9 @@ coin_panel` fails. The repository root is `parents[2]`.
 
 ### The VM runs the scripts by path
 
-The paper trader's systemd units call `scripts/trading/*.py`. After moving or
-renaming those files, the VM needs `git pull` plus
-`scripts/trading/vm/setup.sh` (no arguments) to reinstall the units.
+The perp paper trader's systemd units (`perp-paper-trade.*`) call
+`scripts/trading/*.py`. After moving or renaming those files, the VM needs
+`git pull` plus `scripts/trading/vm/setup.sh` (no arguments) to reinstall the
+units. `perp_paper_trade.py` imports `signal_research.breakeven`, so those
+modules ship to the VM too, and the VM's `requirements-paper.txt` must cover
+their imports. Operations: `scripts/trading/vm/README.md`.

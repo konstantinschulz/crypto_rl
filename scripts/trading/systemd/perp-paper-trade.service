@@ -1,22 +1,27 @@
 # Daily step of the long-short perp paper book
-# (scripts/trading/perp_paper_trade.py). Install with
-#   cp scripts/trading/systemd/perp-paper-trade.* ~/.config/systemd/user/
+# (scripts/trading/perp_paper_trade.py). On a VM, scripts/trading/vm/setup.sh
+# installs the units; on the desktop:
+#   cp scripts/trading/systemd/perp-paper-trade* ~/.config/systemd/user/
 #   systemctl --user daemon-reload && systemctl --user enable --now perp-paper-trade.timer
-# On a VM, scripts/trading/vm/setup.sh installs them for its checkout and venv.
+# Managing the timer: scripts/trading/vm/README.md
 # Logs: journalctl --user -u perp-paper-trade
 [Unit]
 Description=Crypto RL perp paper trading: daily step
 Wants=network-online.target
 After=network-online.target
+# A Telegram alert with the log tail when the step fails (notify.py)
 OnFailure=perp-paper-trade-failure.service
 
 [Service]
 Type=oneshot
 WorkingDirectory=%h/dev/crypto_rl
-# Waits for paper-trade.service to release the shared Binance cache
-# (data/live); after it, the cache is warm and the panel takes a few minutes
-ExecStart=/usr/bin/flock %h/dev/crypto_rl/data/live.lock %h/dev/crypto_rl/.conda/bin/python scripts/trading/perp_paper_trade.py step
-# The Telegram summary; its failure must not fail the step
-ExecStart=-%h/dev/crypto_rl/.conda/bin/python scripts/trading/notify.py perp
+ExecStart=%h/dev/crypto_rl/.conda/bin/python scripts/trading/perp_paper_trade.py step
+# The daily Telegram summary; without ~/.config/crypto_rl/telegram.env it
+# just fails, which must not fail the step
+ExecStart=-%h/dev/crypto_rl/.conda/bin/python scripts/trading/notify.py daily
+# The step peaked at ~390 MB on the desktop (2026-12-07); the cap protects the
+# machine if that changes
 MemoryMax=800M
-TimeoutStartSec=4h
+# A cold start fills 24 days of data from the APIs (~1 h); a hung network
+# call ends here, with a failure alert
+TimeoutStartSec=3h

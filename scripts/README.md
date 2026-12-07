@@ -42,23 +42,22 @@ Run everything from the repository root with the project's environment:
 
 ## `trading/`
 
+Paper trading of the long-short perp book on Kraken Futures. The spot paper
+trader (`paper_trade.py`, Oct–Dec 2026) was removed on 2026-12-07; it is in
+git history.
+
 | File | What it does |
 | --- | --- |
-| `paper_trade.py` | `fit` the frozen model, `init` an account, run the daily `step`, print a `report` |
-| `perp_paper_trade.py` | The same commands for the long-short perp book (candidate A of `robustness.py`) on Kraken Futures, in `data/perp_paper/` |
+| `perp_paper_trade.py` | The perp book (candidate A of `robustness.py`): `fit` the frozen model, `init` an account, run the daily `step`, print a `report`; data in `data/perp_paper/` |
 | `live_data.py` | Binance REST data in the training format (spot klines, futures metrics, funding, premium) and the live coin panel; `--parity` checks it against the archives |
-| `kraken_costs.py` | Kraken pairs, fee tiers and a spread snapshot (run daily before the step) |
 | `kraken_futures_costs.py` | Kraken Futures perpetuals (size steps, fee schedules) and order-book snapshots: spread, slippage of €5–1000 market orders, funding |
+| `kraken_costs.py` | Kraken spot pairs, fee tiers and spreads; the cost model of the spot backtests (`kraken_backtest.py`, `hedge_backtest.py`, `trend_filter.py`) |
 | `kraken_perps_min_position_sizes.py` | Minimum order sizes of Kraken Futures' perpetuals |
 | `notify.py` | Telegram summary after each step and an alert when the step fails |
-| `copy_from_vm.sh` | Copies the VM's `data/paper` and `data/perp_paper` to `data/paper_vm` and `data/perp_paper_vm` (fill in the VM's address) |
-| `systemd/` | User units: the daily spot step at 01:35 UTC, the perp step at 01:45 UTC, and their failure alerts |
-| `vm/setup.sh` | Sets up (or, without arguments, updates) the paper trader on a 1 GB VM |
-
-**After moving the scripts (2026-12-03), the VM needs one update:** its
-installed units still call `scripts/paper_trade.py`. After `git pull` on the
-VM, run `scripts/trading/vm/setup.sh` without arguments once; it rewrites the
-units for the new paths and keeps the data and the paper account.
+| `copy_from_vm.sh` | Copies the VM's `data/perp_paper` to `data/perp_paper_vm` (fill in the VM's address) |
+| `systemd/` | User units: the daily step at 01:35 UTC and its failure alert |
+| `vm/setup.sh` | Sets up (or, without arguments, updates) the trader on a 1 GB VM |
+| `vm/README.md` | Operating it on the VM: install, update, list/pause/resume/remove timers, logs |
 
 ## `rl/`
 

@@ -1,33 +1,35 @@
 #!/usr/bin/env bash
-# Set up the daily paper-trading step on a small VM (tested for 1 GB RAM;
-# Ubuntu 24.04, whose Python 3.12 matches the research environment).
+# Set up the daily perp paper-trading step (scripts/trading/perp_paper_trade.py)
+# on a small VM (tested for 1 GB RAM; Ubuntu 24.04, whose Python 3.12 matches
+# the research environment).
 #
-# The step needs the frozen model and Kraken's pair table, which live under
-# the git-ignored data/. Pack them on the research machine and put the file
-# where the VM can download it:
+# The step needs the frozen model, which lives under the git-ignored data/.
+# Fit it on the research machine (perp_paper_trade.py fit), then either copy
+# it to the VM's data/perp_paper/model.npz, or pack it and put the file where
+# the VM can download it:
 #
-#   tar -czf paper_bundle.tar.gz data/paper/model.npz data/kraken/pairs.csv
-#
-# The long-short perp book (scripts/trading/perp_paper_trade.py) runs too when
-# its model is there: add data/perp_paper/model.npz to the bundle, or copy it
-# to the VM and rerun this script without arguments.
+#   tar -czf perp_bundle.tar.gz data/perp_paper/model.npz
 #
 # Optionally add data/live (~65 MB) for a warm start; without it the first
-# step fills the cache from Binance itself (~45 min). Then, on the VM:
+# step fills the cache from Binance itself (~1 h). Then, on the VM:
 #
 #   sudo apt install -y python3-venv git
 #   git clone https://github.com/konstantinschulz/crypto_rl.git && cd crypto_rl
-#   scripts/trading/vm/setup.sh https://.../paper_bundle.tar.gz 100
+#   scripts/trading/vm/setup.sh https://.../perp_bundle.tar.gz 100
 #
-# Arguments: the bundle's URL (or a local path) and the paper capital in EUR.
-# After a `git pull`, run it without arguments to update the environment and
-# the systemd units (the data and the paper account stay).
+# Arguments: the bundle's URL or local path (optional when the model is
+# already in place) and the paper capital in EUR (default 100). After a
+# `git pull`, run it without arguments to update the environment and the
+# systemd units; the data and the paper account stay.
+#
+# It also retires the old spot paper trader (paper-trade.*, removed
+# 2026-12-07): its timer is stopped and its units deleted. Its data in
+# data/paper/ stays.
 #
 # Telegram (scripts/trading/notify.py): put API_KEY=<bot token> into
 # ~/.config/crypto_rl/telegram.env, message the bot once, then run
 # `.venv/bin/python scripts/trading/notify.py test`.
-# Logs: journalctl --user -u paper-trade; status: .venv/bin/python
-# scripts/trading/paper_trade.py report
+# Managing the timer, logs and status: scripts/trading/vm/README.md
 set -euo pipefail
 
 bundle=${1:-}
@@ -46,25 +48,26 @@ elif [[ -f "$bundle" ]]; then
 else
     curl -fL "$bundle" | tar -xz
 fi
-test -f data/paper/model.npz && test -f data/kraken/pairs.csv
-
-if [[ ! -f data/paper/state.json ]]; then
-    .venv/bin/python scripts/trading/paper_trade.py init --capital-eur "$capital"
+if [[ ! -f data/perp_paper/model.npz ]]; then
+    echo "data/perp_paper/model.npz missing: copy it from the research machine" >&2
+    exit 1
 fi
-perp=false
-if [[ -f data/perp_paper/model.npz ]]; then
-    perp=true
-    if [[ ! -f data/perp_paper/state.json ]]; then
-        .venv/bin/python scripts/trading/perp_paper_trade.py init --capital-eur "$capital"
-    fi
+if [[ ! -f data/perp_paper/state.json ]]; then
+    .venv/bin/python scripts/trading/perp_paper_trade.py init --capital-eur "$capital"
 fi
 
-# The units point at the research machine's checkout and conda env; rewrite
-# them for this checkout and its venv
 units=~/.config/systemd/user
 mkdir -p "$units"
-for unit in {,perp-}paper-trade.service {,perp-}paper-trade-failure.service \
-    {,perp-}paper-trade.timer; do
+# Retire the spot paper trader
+if [[ -f "$units/paper-trade.timer" ]]; then
+    systemctl --user disable --now paper-trade.timer || true
+    rm -f "$units"/paper-trade.{service,timer} "$units/paper-trade-failure.service"
+    echo "Retired the spot paper trader (its data in data/paper/ stays)"
+fi
+# The units point at the research machine's checkout and conda env; rewrite
+# them for this checkout and its venv
+for unit in perp-paper-trade.service perp-paper-trade-failure.service \
+    perp-paper-trade.timer; do
     sed -e "s|%h/dev/crypto_rl/.conda/bin/python|$repo/.venv/bin/python|g" \
         -e "s|%h/dev/crypto_rl|$repo|g" \
         "scripts/trading/systemd/$unit" >"$units/$unit"
@@ -72,10 +75,6 @@ done
 # Run user units without a login session
 sudo loginctl enable-linger "$USER"
 systemctl --user daemon-reload
-systemctl --user enable --now paper-trade.timer
-timers=(paper-trade.timer)
-if $perp; then
-    systemctl --user enable --now perp-paper-trade.timer
-    timers+=(perp-paper-trade.timer)
-fi
-systemctl --user list-timers "${timers[@]}"
+systemctl --user reset-failed 2>/dev/null || true
+systemctl --user enable --now perp-paper-trade.timer
+systemctl --user list-timers --all
