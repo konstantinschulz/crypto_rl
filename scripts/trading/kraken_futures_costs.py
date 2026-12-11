@@ -83,7 +83,9 @@ def perpetuals(session: requests.Session, spot_symbols: list[str]) -> pd.DataFra
         symbol = f"{FUTURES_BASE_ALIASES.get(base, base)}USDT"
         if symbol not in spot_symbols:
             continue
-        schedule, tier = schedules.get(i["feeScheduleUid"], ("unknown", {}))
+        # Kraken dropped feeScheduleUid from instruments around 2026-12-11; the
+        # fee columns are informational (the paper trader uses its own TAKER_FEE)
+        schedule, tier = schedules.get(i.get("feeScheduleUid"), ("unknown", {}))
         rows.append(
             {
                 "symbol": symbol,
