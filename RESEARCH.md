@@ -1,6 +1,6 @@
 # Research status
 
-Last updated: 2026-12-06. This file records what has been tried, what came
+Last updated: 2026-12-19. This file records what has been tried, what came
 out, and what is still open. [`ROADMAP.md`](ROADMAP.md) covers the RL
 pipeline's bugs and fixes, and [`HYPERPARAMETER_RATIONALE.md`](HYPERPARAMETER_RATIONALE.md)
 its settings. Scripts are indexed in [`scripts/README.md`](scripts/README.md).
@@ -49,6 +49,7 @@ its settings. Scripts are indexed in [`scripts/README.md`](scripts/README.md).
 | 2026-12-06 | Kraken perps: which horizon clears costs? (long-short at 1×, 2023-01 → 2026-11, all seen data) | Taker cost ~12 bp per unit traded (0.05% + half spread; 61 coins have perps). 1h/4h: real IC (+0.05) but break-even 1–2 bp, so −2 to −17/yr. 3–7 days with an exit band: ridge 7d +0.32/yr (t 3.3), −long/short ratio +0.15–0.22/yr (t ~2), −funding +0.11–0.13/yr (t ~1). Nearly everything is flat or negative in 2025; 50 combinations tried | `scripts/trading/kraken_futures_costs.py`, `scripts/signal_research/breakeven.py` |
 | 2026-12-06 | Are the best perp books robust? | A (7d ridge, banded): positive in all 7 weekday phases (+0.16…+0.38/yr) and all 11 neighbouring settings; costs ×2 +0.29 (t 3.0); €100 book +0.30 (t 2.8); without its top 3 coins +0.24 (t 2.5); beats 100/100 placebos. B (1d −long/short ratio, banded): positive everywhere but rests on 3 coins (without them t 1.1). C (7d −funding): fails (t ≤ 1.2, top-10% variants lose) | `scripts/signal_research/robustness.py` |
 | 2026-12-06 | Paper-trade A on Kraken perps | Started: rules frozen below, model fit on everything through 2026-11-30 (in-sample r 0.059), €100 at 1× | `scripts/trading/perp_paper_trade.py` |
+| 2026-12-19 | Does an LLM (Haiku 5.5) remember historical prices? | Yes, when shown tickers and dates: weekly rank IC +0.14 (t 9.9, null +0.04), and its basket-return guess correlates 0.69 with the real one; strongest in 2025-Q2 → 2026-Q1 (+0.20…+0.27), gone in 2026-Q2 (−0.01). Anonymized 30-day windows: it can't date them (error 20 months, = chance); coin identity slightly above chance (top-1 3.9% vs 1.4%), mostly BTC/BNB/DOGE | `scripts/llm/contamination_check.py` |
 | 2026-12-07 | Focus on perps | Spot paper trader stopped and removed from the VM and the repo (code in git history; the VM keeps its account in `data/paper/`, copied up to 2026-12-02 to `data/paper_vm/`) | `scripts/trading/vm/setup.sh` |
 
 ## Results in detail
@@ -104,6 +105,32 @@ was chosen.
   (the edge sits in the extreme coins, not the whole ranking). Real money
   (€100, 1×) only after a positive review.
 
+### LLM contamination check (2026-12-19)
+
+Before any LLM-trader backtest: can Claude Haiku 5.5 (stated cutoff June
+2026; called through `claude -p` at low effort) recall what happened?
+Results in `data/llm/contamination/report.json`.
+
+- **Named recall (probe A, 225 weeks, 2022-03 → 2026-06):** given the week's
+  dates and tickers, its guessed weekly returns rank the coins with IC
+  +0.14 (75% of weeks positive; shuffled-week null +0.04, p99 +0.07). Its
+  average guess tracks the basket's actual move (correlation 0.69, sign
+  right in 74% of weeks). By quarter the IC peaks at +0.20…+0.27 in
+  2025-Q2 → 2026-Q1 and drops to −0.01 in 2026-Q2: the knowledge that
+  matters ends around March 2026, before the stated cutoff.
+- **Anonymized windows (probe B, 102 windows × 10 coins):** with 30 daily
+  returns in bp and no prices, names or dates, the month guess is no better
+  than chance (mean error 20.1 vs 20.5 months, p 0.32); it guesses 2025 for
+  almost everything. Top-1 coin identity is 3.9% (null 1.4%), top-3 10.2%
+  (null 4.5%), mostly from low volatility (BTC 7/16, BNB 5/20).
+- **Consequences:** a backtest that shows tickers and dates before ~2026-04
+  measures memory, not skill. Anonymized windows did not reveal their dates,
+  so they are usable for developing an LLM trader, though not as proof.
+  With tickers, April–November 2026 looks clean for Haiku. A larger model
+  probably remembers more, so rerun probe A before switching models.
+- **Cost:** ~320 calls (2.0M input, 0.7M output tokens) used about 3 points
+  of the Pro plan's 5-hour limit and 1 point of the weekly limit.
+
 ### Earlier findings that still hold
 
 - **Fees and turnover decide everything at short horizons.** A rule that
@@ -125,6 +152,7 @@ Every period up to 2026-11-30 has now been used for decisions:
 | 2022-01 → 2025-02-18 | Research and model selection (fold 1–2 test slices unsealed 2026-10-26) |
 | 2025-02-18 → 2026-01-31 | Fold-3 holdout, used once for the frozen strategy (2026-10-28) |
 | 2026-02-01 → 2026-11-30 | Forward test of the frozen strategy, refits and hedges (2026-12-03) |
+| 2022-03 → 2026-06 | LLM contamination check (2026-12-19): Haiku's named weekly-return guesses were scored there, so 2026-Q2 is no longer unseen for LLM work. July–November 2026 was left out on purpose: the only stretch no LLM test has looked at |
 
 An unbiased check of a new idea needs data from 2026-12-01 on, or
 forward/paper trading.

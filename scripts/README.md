@@ -17,6 +17,7 @@ Run everything from the repository root with the project's environment:
 | [`signal_research/`](signal_research) | Supervised cross-sectional signal research and the Kraken strategy backtests |
 | [`trading/`](trading) | Paper trading on Kraken: the daily step, live Binance data, Kraken costs, Telegram notifications, the VM setup and its systemd units |
 | [`rl/`](rl) | Experiment drivers for the PPO agent: Optuna, the reward ablation, the reference strategies |
+| [`llm/`](llm) | LLM-driven trading experiments through Claude Code on the subscription |
 
 ## `data_pipeline/`
 
@@ -69,6 +70,13 @@ git history.
 | `reward_ablation.py`, `reference_strategies.py` | Reward ablation (ROADMAP P1-1) and rule-based reference strategies (P2-2); see [`EXPERIMENTS.md`](rl/EXPERIMENTS.md) |
 | `print_profiling_results.py` | Prints a cProfile dump |
 | `start_streamlit_server.sh` | Starts the training dashboard (`streamlit_dashboard.py`) |
+
+## `llm/`
+
+| File | What it does |
+| --- | --- |
+| `claude_cli.py` | Calls Claude through `claude -p` (the subscription, not the API: refuses to run with `ANTHROPIC_API_KEY` set), with answer validation, a resumable JSONL cache and a guard that stops when `/usage` rises too much |
+| `contamination_check.py` | Does Haiku remember historical prices? Named weekly return recall (probe A) and recognition of anonymized windows (probe B), 2022-03 → 2026-06; July–November 2026 stays unseen |
 
 ## Imports between scripts
 
